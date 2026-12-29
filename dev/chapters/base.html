@@ -1204,7 +1204,13 @@ const nakaOn=(sc,g,sun,L)=>{if(!L)return;okunai(g,sun,L[0],L[1]||{});kiri(sc,L[2
 /* 色つきの面をじかに作る。f(four)：four(a,b,c,d,色) */
 const menG=(key,f)=>{if(!BK[key]){const P=[],C=[],k=new THREE.Color();f((a,b,c,d,col)=>{k.set(col);for(const v of [a,b,c,a,c,d]){P.push(...v);C.push(k.r,k.g,k.b);}});const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('color',new THREE.Float32BufferAttribute(C,3));G.computeVertexNormals();BK[key]=G;}const m=new THREE.Mesh(BK[key],VCM);m.receiveShadow=true;return m;};
 /* 石や板の床 */
-const yukaI=(key,K,o={})=>baked('yukaI'+key,()=>{const f=new THREE.Group(),r=RN(o.sd||77),X=o.X||4,zb=o.zb??-5;bx(f,X*2+4,.02,5-zb,o.m||'#5e5444',0,-.012,(5-zb)/2+zb);let z=5;while(z>zb+.05){const d=Math.min((o.d||.52)*(.9+r()*.25),z-zb);let x=-X-r()*.3;while(x<X){const w=(o.w||.6)*(.8+r()*.6);bx(f,w-.018,.02+r()*.006,d-.018,K[Math.floor(r()*K.length)],x+w/2,.0,z-d/2);x+=w;}z-=d;}return f;});
+/* 石の床（km さん 12/29：線を引いただけに見えないように）。石は1枚ずつ、かどをすりへらし、高さとかたむきを少し変え、大きさをまぜる。上から、石のつぶ・しみ・ひびの絵をうすく重ねる */
+const isiTex=()=>{const k='isiT';if(TX5[k])return TX5[k];const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),r=RN(4711);for(let i=0;i<46;i++){const X=r()*512,Y=r()*512,R=20+r()*80,g=x.createRadialGradient(X,Y,0,X,Y,R),d=i%3?'38,28,20':'255,244,220';g.addColorStop(0,`rgba(${d},${.05+r()*.11})`);g.addColorStop(1,`rgba(${d},0)`);x.fillStyle=g;x.fillRect(X-R,Y-R,R*2,R*2);}for(let i=0;i<9000;i++){const b=r()<.6;x.fillStyle=`rgba(${b?'30,22,16':'255,246,226'},${.05+r()*.2})`;const q=.6+r()*1.8;x.fillRect(r()*512,r()*512,q,q);}x.lineCap='round';for(let i=0;i<20;i++){let X=r()*512,Y=r()*512,a=r()*6.3;x.strokeStyle=`rgba(34,24,16,${.2+r()*.2})`;x.lineWidth=.7+r()*.8;x.beginPath();x.moveTo(X,Y);for(let n=0;n<5+r()*6;n++){a+=(r()-.5)*1.3;X+=Math.cos(a)*9;Y+=Math.sin(a)*9;x.lineTo(X,Y);}x.stroke();}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return TX5[k]=t;},TX5={};
+const yukaI=(key,K,o={})=>{const X=o.X||4,zb=o.zb??-5,W=new THREE.Group();W.add(baked('yukaI'+key,()=>{const f=new THREE.Group(),r=RN(o.sd||77),me=iroM(K[1],-.13);bx(f,X*2+4,.02,5-zb,me,0,-.012,(5-zb)/2+zb);
+ const isi=(x0,x1,z0,z1)=>{const c=iroM(K[Math.floor(r()*K.length)],(r()-.5)*.035),w=x1-x0,d=z1-z0,x=(x0+x1)/2,z=(z0+z1)/2,y=(r()-.5)*.004,a=(r()-.5)*.006,b=(r()-.5)*.006,t=(r()-.5)*.012;bx(f,w-.012,.014,d-.012,iroM(c,-.055),x,y,z,a,t,b);bx(f,w-.05,.02,d-.05,c,x,y+.001,z,a,t,b);
+  /* 欠けたかど */if(r()<.3){const m=mesh(HX8(),M(iroM(me,.03)),r()<.5?x0+.02:x1-.02,.0135,r()<.5?z0+.02:z1-.02);m.scale.set(.03+r()*.05,1,.025+r()*.035);m.rotation.y=r()*3;f.add(m);}};
+ let z=5;while(z>zb+.05){const d=Math.min((o.d||.52)*(.8+r()*.5),z-zb);let x=-X-r()*.5;while(x<X){const w=(o.w||.6)*(.65+r()*1.0),q=r();if(q<.13&&d>.4){const h=d*(.4+r()*.2);isi(x,x+w,z-h,z);isi(x,x+w,z-d,z-h);}else if(q<.2&&w>.6){isi(x,x+w*.45,z-d,z);isi(x+w*.45,x+w,z-d,z);}else isi(x,x+w,z-d,z);x+=w;}z-=d;}return f;}));
+ const t=isiTex(),p=new THREE.PlaneGeometry(X*2+2,5-zb),u=p.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*(X*2+2)/2.6,u.getY(i)*(5-zb)/2.6);const m=new THREE.Mesh(p.rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,opacity:.6}));m.position.set(0,.019,(5+zb)/2);m.renderOrder=-1;W.add(m);return W;};
 const yukaIta=(key,K)=>baked('yukaIta'+key,()=>{const f=new THREE.Group(),r=RN(79);bx(f,12,.02,11,'#2e2218',0,-.012,-.5);for(let i=0;i<26;i++){let z=5-r()*2;const x=-4.3+i*.33;bx(f,.315,.02,5-z,K[i%K.length],x,0,(5+z)/2);while(z>-5.6){const l=1.6+r()*1.6;bx(f,.315,.02+r()*.005,l-.012,K[Math.floor(r()*K.length)],x,0,z-l/2);z-=l;}}for(let i=0;i<70;i++)bx(f,.2+r()*.2,.006,.01,['#b89c50','#a08848','#c4aa62'][i%3],(r()*2-1)*3.2,.018,3.4-r()*7,0,r()*6,0);return f;});
 /* 石づみの壁 */
 const kabeI=(key,h,z,c,K,o={})=>baked('kabeI'+key,()=>{const g=new THREE.Group(),r=RN(o.sd||61),s=o.s||.3;bx(g,13,h,.3,c,0,h/2,z-.15);for(let y=s*.5+(o.y0||0),j=0;y<h-s*.3;y+=s,j++){let x=-4.4-(j%2?.25:0);while(x<4.4){const l=(.4+r()*.4)*(s/.3);if(r()<.82)bx(g,l-.022,s-.024,.02+r()*.022,K[Math.floor(r()*K.length)],x+l/2,y,z+.004);x+=l;}}return g;});
@@ -1905,12 +1911,18 @@ const dlg=$('#dlg');let tl=null;
 const WORKS={};
 function wkSet(h){$('#wk').innerHTML=h;}
 function wkWait(sel){return new Promise(r=>$('#wk').querySelectorAll(sel).forEach(b=>b.onclick=e=>{e.stopPropagation();r(b.dataset.v);}));}
-function wkGauge(day,txt,speed,lbl,fx){return new Promise(res=>{wkSet(`${day}<p>${txt}</p><div class="gauge"><i></i><u></u></div><button class="wkgo" data-v="hit">${lbl||'打つ！'}</button>`);const u=$('#wk u');let t0=performance.now(),run=true,p=0;
+let WKN=0;function wkGauge(day,txt,speed,lbl,fx){return new Promise(res=>{WKN++;sCam(.86,0,.02,WKN%2?.06:-.06,1.5);wkSet(`${day}<p>${txt}</p><div class="gauge"><i></i><u></u></div><button class="wkgo" data-v="hit">${lbl||'打つ！'}</button>`);const u=$('#wk u');let t0=performance.now(),run=true,p=0;
  const f=()=>{if(!run)return;const t=(performance.now()-t0)/1000;p=(Math.sin(t*speed-Math.PI/2)+1)/2;u.style.left=(4+p*92)+'%';requestAnimationFrame(f);};f();
- $('#wk .wkgo').onclick=e=>{e.stopPropagation();if(!run)return;run=false;const ok=p>=.8;$('#wk .gauge').classList.add(ok?'ok':'ng');$('#wk .wkgo').disabled=true;wkFx(fx?fx[ok?0:1]:ok?(lbl==='引け！'?'そーれ！':lbl==='組め！'?'よし！':'ドン！'):(lbl==='引け！'?'そろわない…':lbl==='組め！'?'ずれた…':'弱い…'),ok);if(!ok){const w=$('#wk');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}res(ok);};});}
+ $('#wk .wkgo').onclick=e=>{e.stopPropagation();if(!run)return;run=false;const ok=p>=.8;if(ok)sCam(.76,0,.02,0,.45);$('#wk .gauge').classList.add(ok?'ok':'ng');$('#wk .wkgo').disabled=true;wkFx(fx?fx[ok?0:1]:ok?(lbl==='引け！'?'そーれ！':lbl==='組め！'?'よし！':'ドン！'):(lbl==='引け！'?'そろわない…':lbl==='組め！'?'ずれた…':'弱い…'),ok);if(!ok){const w=$('#wk');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}res(ok);};});}
 function wkFx(t,ok){const f=$('#wkfx');f.className='wkfx';void f.offsetWidth;f.textContent=t;f.className='wkfx '+(ok?'ok':'ng');}
 function talk(lines){return new Promise(res=>{tl={lines,i:-1,res,typing:null,full:'',bg:false};$('#dtag').hidden=true;$('#dtx').textContent='';$('#dpor').innerHTML='';$('#dpor').style.display='none';$('#dnm').hidden=true;$('#dnote').hidden=true;$('#hero').className='hero';$('#hero').innerHTML='';dlg.classList.add('on');nextLine();});}
 let FB=false;function setFB(v){FB=v;document.body.classList.toggle('fb',v);}
+/* 物語のカメラ（km さん 12/29）：場面のはじめは引いた画角で、ゆっくり近づく。話す人が変わると、少し寄って、その人の側へ向く。作業の選択では寄り、力を合わせる所では、もっと寄る。
+   台本で cam:[寄り（小さいほど近い）, 右へ, 上へ, 左右の角度] と書くと、その行だけ指定できる。地図と戦いでは動かさない */
+let SCK='',SCN2=0;
+function sCam(z,x=0,y=0,a=0,d=1.7){if(reduce||!cur||!cur.cams||curName==='map'||curName.startsWith('battle'))return;const c=cur.cams[curVar]||cur.cams.base;if(!c)return;const X=c[3],Z=c[5],S=Math.sin(a),K=Math.cos(a);camTo([c[0]+x,c[1]+y-Math.max(0,1-z)*1.15,c[2]+(1-z)*.5,(X*K+Z*S)*z,c[4]*(z*.7+.3),(Z*K-X*S)*z],d);}
+function sLine(l){if(!cur||!cur.cams)return;const k=curName+':'+curVar,n=k!==SCK;SCK=k;SCN2=n?0:SCN2+1;const s=SCN2%2?1:-1;if(l.cam){sCam(...l.cam.slice(0,4),l.cam[4]||(n?5:2));return;}
+ if(l.hero)sCam(.84,0,.06,0,3.4);else if(l.sp)sCam(n?.92:.86,l.right?.17:-.17,.05,l.right?.075:-.075,n?4.5:1.6);else if(n)sCam(.95,0,0,.02*s,8);else sCam(.95-(SCN2%3)*.03,0,.02,.05*s,3.6);}
 function nextLine(){
  tl.i++;const L=tl.lines;
  if(tl.i>=L.length){clearInterval(tl.typing);setFB(false);dlg.classList.remove('on','nobg');$('#trio').innerHTML='';$('#trio').dataset.k='';const r=tl.res;tl=null;r();return;}
@@ -1920,7 +1932,7 @@ function nextLine(){
  if(l.bg){LBGM=l.bgm||'';const [n,v]=l.bg.split(':');show(n,v);tl.bg=true;}
  if(l.work){dlg.classList.remove('on');const T=tl;T.fading=true;WORKS[l.work]().then(()=>{T.fading=false;T.hid=true;nextLine();});return;}
  if(tl.hid){tl.hid=false;dlg.classList.add('on');}
- dlg.classList.toggle('nobg',!tl.bg);
+ dlg.classList.toggle('nobg',!tl.bg);if(tl.bg)sLine(l);
  if(l.tag){$('#dtag').innerHTML=`<small>${l.tag[0]}</small><b>${l.tag[1]}</b>`;$('#dtag').hidden=false;}
  const p=$('#dpor'),ph=(l.sp||l.por)?POR[l.sp||l.por]:'';p.innerHTML=ph;p.className='dpor'+(l.right?' r':'');p.style.display=ph?'':'none';
  $('#dnm').textContent=l.sp?(l.nm||NAMES[l.sp]):(l.nm||'');$('#dnm').hidden=!(l.sp||l.nm);
@@ -1943,8 +1955,8 @@ function card(html,btns=[['つぎへ','ok']]){return new Promise(res=>{const c=$
 async function banner(t,c){const b=$('#banner');b.textContent=t;b.className='banner '+c;void b.offsetWidth;b.classList.add('go');await wait(reduce?700:1300);b.className='banner';}
 
 /* ================= 戦場 ================= */
-async function wkAsk(D,ttl,tx,O,NG,bad){for(;;){wkSet(`${D}<b class="t">${ttl}</b><p>${tx}</p><div class="opts">${O.map(o=>`<button class="opt" data-v="${o.k}">${o.svg||''}${o.n}</button>`).join('')}</div>`);const v=await wkWait('.opt');if(v==='ok')return;wkFx(bad||'むむ…',false);wkSet(`${D}<p class="ng">${NG[v]}</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}}
-async function wkOk(D,fx,t,b){wkFx(fx,true);wkSet(`${D}<p class="ok">${t}</p><button class="wkgo" data-v="1">${b||'つぎへ'}</button>`);await wkWait('button');}
+async function wkAsk(D,ttl,tx,O,NG,bad){SCK='';for(;;){sCam(.88,0,.04,.07,2.6);wkSet(`${D}<b class="t">${ttl}</b><p>${tx}</p><div class="opts">${O.map(o=>`<button class="opt" data-v="${o.k}">${o.svg||''}${o.n}</button>`).join('')}</div>`);const v=await wkWait('.opt');if(v==='ok')return;sCam(.96,0,0,-.06,1.2);wkFx(bad||'むむ…',false);wkSet(`${D}<p class="ng">${NG[v]}</p><button class="wkgo" data-v="1">考え直す</button>`);await wkWait('button');}}
+async function wkOk(D,fx,t,b){sCam(.82,0,.05,-.05,1.4);wkFx(fx,true);wkSet(`${D}<p class="ok">${t}</p><button class="wkgo" data-v="1">${b||'つぎへ'}</button>`);await wkWait('button');}
 /* ================= 台本 ================= */
 /*STORY*/
 /* 絵：野を上から見た図 */
