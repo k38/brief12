@@ -17,6 +17,8 @@ DEST="""(fire)=>{const {U,S,F,MAP}=window.__gal();if(!S.R)return null;const u=S.
   if(vip)s+=.35*(Math.abs(vip.x-x)+Math.abs(vip.y-y));if(MAP.some(r=>r.includes('k'))&&y<(u.id==='hero'?7:4))s+=20;if(F.cart&&F.fr!==undefined&&y<=F.fr+1&&V)s+=6;if(weak)s=-D(es);if(MAP[y][x]==='r')s+=.4;if(!best||s<best.s)best={s,x,y};}return [best.x,best.y]}"""
 # ume＝城を守る戦い（第6章）用：歩兵が、さくの切れ目の内がわへ行って「さくを立てる」。すきまがなければ、いちばん近い敵の内がわで戦う
 UME="""()=>{const {U,S,MAP}=window.__gal();const u=S.sel;if(!S.R)return null;const at=(x,y)=>U.find(o=>!o.gone&&o.x===x&&o.y===y);const es=U.filter(e=>!e.gone&&e.side==='e');let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);if(y<6||(at(x,y)&&at(x,y)!==u))continue;const op=c=>MAP[5][c]==='s'&&!at(c,5);let s=0;if(!u.cav&&y===6&&op(x))s-=20;else if(!u.cav){const g=[1,2,5,6].filter(op);s+=g.length?Math.min(...g.map(c=>Math.abs(c-x)+Math.abs(6-y))):0;}const D=Math.min(...es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)));if(u.pila>0)s+=Math.abs(D-2)*.8;else if(D===1)s-=u.hp>12?3:-3;else s+=D*.3;if(u.ld&&u.hp<16)s-=D*2;if(!b||s<b.s)b={s,x,y};}return b?[b.x,b.y]:[u.x,u.y];}"""
+# oi＝第7章用：はじめの2ターンは待ち、うわさが広がったら大将がまん中へ出て「かぶとを上げる」。そのあとは、丘をおりた敵（oi）だけをかこむ
+OIU="""()=>{const {U,S,F,MAP}=window.__gal();const u=S.sel;if(!S.R)return null;const es=U.filter(e=>!e.gone&&e.side==='e'&&e.oi),at=(x,y)=>U.find(o=>!o.gone&&o.x===x&&o.y===y);if(!es.length)return [u.x,u.y];if(F.uwa===1)return [u.x,u.y];let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);if(y<3||(at(x,y)&&at(x,y)!==u))continue;const D=es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)),m=Math.min(...D);let s=u.pila>0?Math.abs(m-2)*2:m;if(!u.pila&&m===1)s-=es.filter((e,i)=>D[i]===1).reduce((a,e)=>Math.max(a,(30-e.hp)/12),0);if(u.ld&&u.hp<14)s=-m;if(!b||s<b.s)b={s,x,y};}return b?[b.x,b.y]:[u.x,u.y];}"""
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=await b.new_page(viewport={'width':390,'height':760},reduced_motion='reduce')
@@ -39,7 +41,7 @@ async def main():
         await pg.evaluate("()=>document.querySelector('#chap').click()");await pg.wait_for_timeout(300);continue
       if await pg.is_visible('#card.on'):
         t=await pg.inner_text('#card')
-        if 'はじめる' in t or '目標が変わった' in t: await pg.click('#card button');await pg.wait_for_timeout(1500);continue
+        if 'はじめる' in t or 'つづける' in t or '目標が変わった' in t: await pg.click('#card button');await pg.wait_for_timeout(1500);continue
         print('END',t.replace('\n',' ')[:160]);await pg.screenshot(path=T+'_end.png');break
       st=await pg.evaluate("()=>{const g=window.__gal();return [g.S.phase,g.S.mode,g.S.busy,g.F.turn]}")
       if st[3]!=lt:
@@ -50,7 +52,7 @@ async def main():
       if st[1]=='idle':
         r=await pg.evaluate(PICK)
         if not r: await pg.wait_for_timeout(300);continue
-        await pg.evaluate(f"()=>window.__gal().onTile({r[0]},{r[1]})");await pg.wait_for_timeout(150);d=r if MODE=='hold' else await pg.evaluate(UME) if MODE=='ume' else await pg.evaluate(DEST,MODE=='fire')
+        await pg.evaluate(f"()=>window.__gal().onTile({r[0]},{r[1]})");await pg.wait_for_timeout(150);d=r if MODE=='hold' else await pg.evaluate(UME) if MODE=='ume' else await pg.evaluate(OIU) if MODE=='oi' else await pg.evaluate(DEST,MODE=='fire')
         if d: await pg.evaluate(f"()=>window.__gal().onTile({d[0]},{d[1]})")
         await pg.wait_for_timeout(500);continue
       if st[1]=='act':
@@ -58,6 +60,7 @@ async def main():
         try:
           if 'stake' in bt and MODE=='fire': await btn('stake');print('  火をつけた');await pg.wait_for_timeout(4500);await shot(T+'_burn.png');continue
           if 'yobi' in bt and MODE!='hold' and st[3]>=4: await btn('yobi');print('  予備を出した',st[3]);await pg.wait_for_timeout(2500);continue
+          if 'kabu' in bt and MODE!='nokabu': await btn('kabu');print('  かぶとを上げた',st[3]);await pg.wait_for_timeout(2500);continue
           if 'ume' in bt and MODE!='hold': await btn('ume');print('  うめた',st[3]);await pg.wait_for_timeout(900);continue
           if 'feint' in bt and MODE!='hold': await btn('feint');print('  退くふり');await pg.wait_for_timeout(2500);continue
           a='atk' if 'atk' in bt else 'pila' if 'pila' in bt else None

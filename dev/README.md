@@ -3,8 +3,8 @@
 土台は「ボエモンと第一回十字軍」（k38/brief6、12/29 の main）。十字軍の場面・台本・戦い・記録は取りのぞき、しくみと部品だけを移した（`chapters/strip.py`）。
 
 ## このゲームでの作り方
-- **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
-- 第7章は、`ch06.py`・`c06/` を手本に `ch07.py`・`c07/` を作る（`ch06.py` の `rep("つぎの章…")` の行は、第6章の `next` の後ろに足す形に直す）。戦いのない章は `ch05.py`（`battle:null`＋`did/learn/next`）（道具は `chapters/lib.py`）。
+- **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
+- 第8章は、`ch07.py`・`c07/` を手本に作る。場面の丘 `sen` と、盾の壁 `tateK`、戦いの `mkUnitsSL` は、つづけて使える（道具は `chapters/lib.py`）。人の id は、前の章と重ならないか確かめる（`/tmp/lint` の no-dupe-keys）。戦いのない章は `ch05.py`（`battle:null`＋`did/learn/next`）。
 - 公開：`tools/ship.sh "題"`（brief12 に push される）。保存の名前は `william_v1`。
 - 地図：経度 -9〜14・緯度 45〜61（`geo/ext2.js`）。1度 `MK=4`、東西のちぢみ `CF=.6`。変化は kita/vik/nd/mid/val/nige/poi/ved/bri/kuni。
 - 旗：`wi` ウィリアム（青に金の十字）、`fr` フランス王、`gu` ギー。
@@ -30,6 +30,8 @@
 - **物は、かならず何かにのせる**：台の上の盾や皿は板の上に、くい・十字架は地面の下まで通す。
 - **ローマの壁 `romaK`**：小さな四角い石を水平な段にならべ、たての継ぎ目は1段ごとに半分ずらす。赤いれんがは2段ずつ。
 - `tetsuki(0|1)`：両手をついた公／ひざ立ちで砂をつかんだ公。`:oj` で大きく倒す代わりに使う。
+- 第7章の場面：`sen`(sitaku/base/tate/narabi/tai/kabuto/oka)。部品：`uneM`・`uneH(z)` 長い丘、`tateK` 遠くの盾の壁、旗 `ss` 教皇からの旗・`dr` 竜・`fm` 戦う人。`KN` の `nr:1`＝右うでを作らない（上げた腕などを別に足す）、`w:'club'` こん棒。
+- 第7章の戦い：盾の壁（`tateU`、動かない）はくずさなくてよい。3ターンめに左がくずれ、うわさ（`F.uwa=1`）で大将のほかは動けない。大将の「かぶとを上げる」（`kabu:1`、`doKabu`）で全員が動け、4マス以内は攻+3。毎ターン1部隊がにげ、3ターンたつと負け。丘をおりた敵（`oi:1`）を全部退けると終わり。目安：`bot.py 7 oi` で評価A、attack（丘へ突っこむ）・end は敗北。
 - 第4章の戦い：さく `X` に `ume` で火をつける（`umeC:'y'`、`hiTuke`）。2ターンでもえ落ちて `e`、となりへもうつる。`captN:4`。攻めると6ターン・評価A、何もしないと敗北。
 - **戦いのカメラ（km さん 12/29）**：`bCam`（`render` から呼ぶ）と `bFight`。移動をえらぶ＝動ける範囲、攻撃をえらぶ＝とどく範囲、攻撃の時＝二つの部隊へ寄る（たてにならぶ時は、ななめ横から）。やめた時・終わった時は、もとへ。敵のターンは動かさない。写真は `tests/zoom.py 章`。
 - **戦いの川（km さん 12/29）**：`kawaBan(g,奥の岸,手前の岸,[明るい水,暗い水],{…})`。水の色はマスの色 `R` と同じにする。`gap` 橋、`oku` 盤のうしろまで水、`isi` 浅瀬の石、`mashi` 潮がみちた時の1段。
