@@ -28,7 +28,7 @@ function decorVD(g){
  for(let i=0;i<18;i++)ad(zoki(rr(1.1,1.7)),(i%2?1:-1)*rr(W/2+3.4,W/2+9),0,rr(-H/2-4,H/2+2));
  for(const [x,z,r,h] of [[-12,-25,9,3],[-1,-29,11,3.4],[11,-26,9,2.8]])hillAt(g,x,z,r*1.4,h*.7,'#8f9a62',.5);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x],p=wp(x,y);if(c==='R'||c==='r'){if(y===0&&rnd()<.8)for(let k=0;k<4;k++){const m=mesh(cone(.02,.26,4),M('#8a9a4a'),p.x+rr(-.45,.45),.1,p.z-.48,false);np(m);g.add(m);}}else if(c==='P'&&rnd()<.4)for(let k=0;k<3;k++){const m=mesh(cone(.018,.13,4),M(k%2?'#a8a860':'#8a9a50'),p.x+rr(-.42,.42),.06,p.z+rr(-.42,.42),false);np(m);g.add(m);}}
- {const w=water(40,3.6,'#4a7f98');ad(w,W/2+20,.012,-H/2+.5);const w2=water(40,3.6,'#4a7f98');ad(w2,-W/2-20,.012,-H/2+.5);}
+ kawaBan(g,-H/2-1.4,-H/2+1,['#4a7ca4','#3c6a8e'],{oku:1,isi:1,gc:'#a4a868',sd:7101});
  /* 野のはしで、ようすを見ているテソンの隊 */TES1.length=0;for(const [k,c,x,z,f] of [['tes','chest',-1.0,.1,'#c87a2a'],['tk1','bay',-1.5,1.0],['tk2','grey',-1.7,-.8],['tk1','dun',-2.3,.3]]){const r=rider(k,c,{flag:f});ad(r,-W/2+x,0,.6+z,-1.2,1.25);TES1.push(r);}
  for(const [x,z,c] of [[-1.6,.9,'#3a5a9a'],[-.4,1.2,'#a89a7a'],[1.2,.9,'#c8a040'],[2.4,1.2,'#a89a7a']])ad(tento('#d8ccb0',c),x,0,H/2+z+.3,0,.85);ad(hata('wi'),-1.0,0,H/2+.35,0,1.3);ad(hata('fr'),1.8,0,H/2+.35,0,1.3);
 }

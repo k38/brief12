@@ -3,8 +3,8 @@
 土台は「ボエモンと第一回十字軍」（k38/brief6、12/29 の main）。十字軍の場面・台本・戦い・記録は取りのぞき、しくみと部品だけを移した（`chapters/strip.py`）。
 
 ## このゲームでの作り方
-- **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
-- 第4章は、`ch03.py`・`c03/` を手本に `ch04.py`・`c04/` を作る（道具は `chapters/lib.py`）。
+- **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
+- 第5章は、`ch04.py`・`c04/` を手本に `ch05.py`・`c05/` を作る（道具は `chapters/lib.py`）。
 - 公開：`tools/ship.sh "題"`（brief12 に push される）。保存の名前は `william_v1`。
 - 地図：経度 -9〜14・緯度 45〜61（`geo/ext2.js`）。1度 `MK=4`、東西のちぢみ `CF=.6`。変化は kita/vik/nd/mid/val/nige/poi/ved/bri/kuni。
 - 旗：`wi` ウィリアム（青に金の十字）、`fr` フランス王、`gu` ギー。
@@ -18,6 +18,10 @@
 - **火の光（km さん 12/29）**：光は、火がいちばん強くもえる所（根もとの少し上）に置き、動かさない。ゆらぎは明るさの強弱だけ。`fire`・`fireK`（ゆらぎ）・`fireL`（近くの `glowL` を火の所へ移す。`KIT` の中で自動）。場面では、火のそばに `glowL` を1つ置けばよい。直す所は `chapters/base.html`。
 - 第3章の場面：`uma` `arq`(base/kou) `njin`(base/siru/ki/ou/fal) `sio`(mori 作業/sio/oka/ato) `can`、`hiro:yuru`（c02 の中）。部品：`ookiM` 大きな木、`numaT` 沼地。カメラの `cams` は [見る所 x,y,z, 左右の角度, 高さ, 距離]。
 - 第3章の戦い：潮。`SIOT(ターン)` が浅瀬の列を決め、`sioF` が `setTile` で変える（3ターンめに消え、9ターンめにもどる。水の中の敵は去り、味方は -6 で岸へ）。`siroK` ＝川のこちら側。勝ちは `kill:{every:()=>…}`（こちら側に敵がいない）。攻めると6ターン・評価B、何もしないと敗北。
+- 第4章の場面：`umi4`(base/kaeru) `pon`(base/eu) `suna`(base/ryu 作業/tasuke) `din`(base/kagi/yoroi) `bay`、`hiro:utage`（c02 の中）。部品：`iwasima` 岩山の修道院、`higata` 干潟、`ryusaM` 流砂、`dinanS` 盛り土の木の城、`kiyagura`・`miyagura` 木の塔（c02。ドンフロンも木の城）。`KN` の `yo:1`＝両手を横へのばす。
+- 第4章の戦い：さく `X` に `ume` で火をつける（`umeC:'y'`、`hiTuke`）。2ターンでもえ落ちて `e`、となりへもうつる。`captN:4`。攻めると6ターン・評価A、何もしないと敗北。
+- **戦いのカメラ（km さん 12/29）**：`bCam`（`render` から呼ぶ）と `bFight`。移動をえらぶ＝動ける範囲、攻撃をえらぶ＝とどく範囲、攻撃の時＝二つの部隊へ寄る（たてにならぶ時は、ななめ横から）。やめた時・終わった時は、もとへ。敵のターンは動かさない。写真は `tests/zoom.py 章`。
+- **戦いの川（km さん 12/29）**：`kawaBan(g,奥の岸,手前の岸,[明るい水,暗い水],{…})`。水の色はマスの色 `R` と同じにする。`gap` 橋、`oku` 盤のうしろまで水、`isi` 浅瀬の石、`mashi` 潮がみちた時の1段。
 - 立ち絵の `mayu(t)`：t がプラスだと心配顔、マイナスだときびしい顔。
 
 ---

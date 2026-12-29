@@ -256,6 +256,19 @@ function fireK(f,p){const v=yuragi(p),u=f.userData;u.hono.scale.y=1+(v-.87)*.7;u
 function fireL(q,fs){q.updateMatrixWorld(true);const ls=q.children.filter(o=>o.isPointLight),C=fs.map(f=>q.worldToLocal(f.localToWorld(V3(0,f.userData.hy,0)))),L=[];fs.forEach((f,i)=>ls.forEach(l=>{const d=l.position.distanceTo(C[i]);if(d<2.4)L.push([d,i,l]);}));L.sort((a,b)=>a[0]-b[0]);const U=new Set();for(const [,i,l] of L){const u=fs[i].userData;if(u.pl||U.has(l))continue;U.add(l);u.pl=l;/* 地面に近い火は、遠くまでとどくように強める */const k=C[i].y<.8;u.pi=l.intensity*(k?1.15:1);if(k)l.distance*=1.25;l.position.copy(C[i]);}}
 function fire(s=1){const g=new THREE.Group(),hm=new THREE.Mesh(honoG(s<.36),FBM);g.add(hm);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));const hy=s<.36?.15:.2;sp.scale.set(1.5,1.5,1);sp.position.set(0,hy,.3);g.add(sp);g.scale.setScalar(s);Object.assign(g.userData,{fire:1,hono:hm,hik:sp,hy});return g;}
 function water(w,d,c='#3f86b8'){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d,1,1).rotateX(-Math.PI/2),new THREE.MeshPhongMaterial({color:c,shininess:90,specular:'#cfe6ff',transparent:true,opacity:.92}));m.receiveShadow=true;return m;}
+/* 戦いの盤の川：盤の外までつづく水、流れる光、でこぼこの岸（砂・ぬれた泥・白い波）、石とアシ。z0=奥の岸 z1=手前の岸 c=[明るい水,暗い水]（マスの色と同じにする）
+   o.gap(x)＝岸をかかない所（橋） o.oku＝盤のうしろまで水 o.mashi＝潮がみちた時の、もう1段ぶんの水。返り値の near（手前の岸）と mashi を動かす */
+function kawaBan(g,z0,z1,c,o={}){const R=(d,z)=>new THREE.PlaneGeometry(d[1]-d[0],z).rotateX(-Math.PI/2),K=new THREE.Group(),np=m=>{m.userData.noPick=1;return m;},r=RN(o.sd||7001),gap=o.gap||(()=>0),
+  men=(q,x0,x1,a,b,y,col)=>{const m=np(new THREE.Mesh(R([x0,x1],b-a),M(col)));m.position.set((x0+x1)/2,y,(a+b)/2);m.receiveShadow=true;q.add(m);},
+  hikaru=(q,a,b)=>{const m=np(new THREE.Mesh(R([-22,22],b-a),new THREE.ShaderMaterial({uniforms:{uT:UT,z0:{value:a},z1:{value:b}},transparent:true,depthWrite:false,vertexShader:'varying vec3 p;void main(){p=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}',fragmentShader:'uniform float uT,z0,z1;varying vec3 p;void main(){float x=p.x-uT*.28,e=min(p.z-z0,z1-p.z);float a=sin(p.z*7.+sin(x*1.3)*1.6+uT*.5),b=sin(p.z*13.-x*2.1+uT*1.1),c=sin(x*3.1+p.z*2.7);float q=smoothstep(.52,1.,a*.5+b*.34+c*.24);float d=(1.-smoothstep(0.,.5,e));gl_FragColor=vec4(mix(vec3(.90,.97,1.),vec3(.80,.86,.80),d*(1.-q)),q*.42+d*.2);}'})));m.position.set(0,.017,(a+b)/2);m.renderOrder=1;q.add(m);},
+  mizu=(q,a,b)=>{men(q,-4.0,4.0,a,b,-.004,c[1]);for(const s of [-1,1])men(q,s<0?-22:4.03,s<0?-4.03:22,a,b,.012,c[0]);hikaru(q,a,b);},
+  kisi2=(z,e,sd)=>{const q=new THREE.Group(),P=[],C=[],A=new THREE.Color(o.gc||'#9a9468'),S=new THREE.Color(o.suna||'#b8a67c'),D=new THREE.Color(o.doro||'#7a6a4a'),W=new THREE.Color('#e6eeec'),L=[];for(let x=-16;x<=16.01;x+=.25){const n=Math.sin(x*1.7+sd)*.055+Math.sin(x*4.3+sd*2)*.035+(r()-.5)*.05,v=(r()-.5)*.03;L.push([x,[[.2+n*1.2,.02,A.clone().lerp(S,.45).offsetHSL(0,0,v)],[.1+n,.036,S.clone().offsetHSL(0,0,v)],[-.02+n,.03,D.clone().offsetHSL(0,0,v)],[-.075+n,.0195,D],[-.075+n,.0215,W],[-.105+n*1.05,.0215,W]]]);}
+   for(let i=0;i<L.length-1;i++){const [x0,a]=L[i],[x1,b]=L[i+1];if(gap((x0+x1)/2))continue;for(const k of [0,1,2,4]){const t=[[x0,a[k]],[x1,b[k]],[x1,b[k+1]],[x0,a[k+1]]];for(const m of e>0?[0,2,1,0,3,2]:[0,1,2,0,2,3]){const [x,[d,y,cc]]=t[m];P.push(x,y,z+e*d);C.push(cc.r,cc.g,cc.b);}}}
+   const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('color',new THREE.Float32BufferAttribute(C,3));G.computeVertexNormals();const m=np(new THREE.Mesh(G,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide})));m.receiveShadow=true;q.add(m);
+   const f=new THREE.Group();for(let i=0;i<54;i++){const x=(r()*2-1)*11;if(gap(x))continue;const w=mesh(RK(),M(['#a49c8a','#b8b09c','#8a8272'][i%3]),x,.03,z+e*(r()*.2-.06));w.scale.set(.16+r()*.26,.12+r()*.16,.14+r()*.2);w.rotation.y=r()*6;f.add(w);}for(let i=0;i<34;i++){const x=(r()*2-1)*11;if(gap(x))continue;const b=z+e*(.02+r()*.12);for(let k=0;k<4;k++){const h=.16+r()*.2,m2=mesh(cone(.014,h,4),M(['#7d8f4c','#92a05a','#a39c58'][k%3]),x+(r()-.5)*.16,h/2,b+(r()-.5)*.07);m2.rotation.set((r()-.5)*.5,0,(r()-.5)*.5);f.add(m2);}}const bk=new THREE.Mesh(bakeG(f),VCM);bk.castShadow=bk.receiveShadow=true;np(bk);q.add(bk);K.add(q);return q;};
+ mizu(K,z0,z1);if(o.oku)men(K,-4.03,4.03,z0,-H/2-.03,.012,c[0]);const far=kisi2(z0,-1,1.3),near=kisi2(z1,1,3.9);
+ /* 浅瀬の底の石 */if(o.isi){const f=new THREE.Group();for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(MAP[y][x]==='r'){const p=wp(x,y);for(let i=0;i<9;i++){const m=mesh(RK(),M(['#c2bca8','#9aa09a','#b0a890'][i%3]),p.x+(r()-.5)*.86,.004,p.z+(r()-.5)*.86);m.scale.set(.14+r()*.24,.09+r()*.12,.12+r()*.2);m.rotation.y=r()*6;f.add(m);}}K.add(np(new THREE.Mesh(bakeG(f),VCM)));}
+ const mashi=new THREE.Group();if(o.mashi){mizu(mashi,z1,z1+1);mashi.visible=false;K.add(mashi);}g.add(K);return{K,far,near,mashi};}
 function ground(col,size=90,bump=.15,seg=46){const g=new THREE.PlaneGeometry(size,size,seg,seg).rotateX(-Math.PI/2);const p=g.attributes.position,cols=[],c=new THREE.Color(col),t=new THREE.Color();
  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),d=Math.hypot(x,z);p.setY(i,d<9?0:rr(0,bump)*(Math.min(d,20)-9)/6);t.copy(c).offsetHSL(0,0,rr(-.03,.03));cols.push(t.r,t.g,t.b);}
  g.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:2}));m.receiveShadow=true;return m;}
@@ -316,8 +329,8 @@ function kusari(o,pose){const g=new THREE.Group(),m=o.m||'#8b9299',md=o.md||'#73
  if(o.ju){bx(g,.022,.085,.01,'#c8241e',.05,.365,-.076);bx(g,.07,.022,.01,'#c8241e',.05,.375,-.077);if(!o.cp){bx(g,.03,.13,.01,'#c8241e',0,.36,.076);bx(g,.1,.03,.01,'#c8241e',0,.375,.077);}}/* 十字のしるし */
  if(o.cp){bx(g,.2,.3,.018,o.cp,0,ride?.31:.275,.09,.12);bx(g,.19,.03,.1,o.cp,0,.424,.03);sp(g,.018,'#e8c04a',.07,.415,-.06);}
  if(o.hl==='bare')cy(g,.056,.088,.026,c,0,.424,.012,0,0,0,9);else cy(g,.066,.1,.05,m,0,.432,.004,0,0,0,9);
- /* 鎖かたびらのそでは、ひじの先まで。その先に、下に着た服のそで口が見える */const W=o.w||'sword',cz=ride&&(W==='couch'||W==='lance'),arm=(s,h)=>{const e=[s*.142,.332,cz&&s>0?.035:.008],q=k=>V3(...e).lerp(V3(...h),k).toArray();udeM(g,[s*.096,.402,0],e,q(.72),{w:.052,fw:.84,c:m,c2:c,sh:.044,el:m,hc:c,hr:.02});segM(g,e,q(.4),.05,.05,m);segM(g,q(.44),q(.5),.054,.054,md);const n=sp(g,.027,o.sk||SKIN,...h);n.userData.up=1;};
- arm(-1,ride?[-.13,.272,-.115]:[-.15,.265,-.105]);arm(1,cz?[.165,.325,-.1]:[.158,.268,-.112]);
+ /* 鎖かたびらのそでは、ひじの先まで。その先に、下に着た服のそで口が見える */const W=o.w||'sword',cz=ride&&(W==='couch'||W==='lance'),arm=(s,h)=>{const e=o.yo?[s*.205,.35,-.012]:[s*.142,.332,cz&&s>0?.035:.008],q=k=>V3(...e).lerp(V3(...h),k).toArray();udeM(g,[s*.096,.402,0],e,q(.72),{w:.052,fw:.84,c:m,c2:c,sh:.044,el:m,hc:c,hr:.02});segM(g,e,q(.4),.05,.05,m);segM(g,q(.44),q(.5),.054,.054,md);const n=sp(g,.027,o.sk||SKIN,...h);n.userData.up=1;};
+ arm(-1,o.yo?[-.31,.338,-.04]:ride?[-.13,.272,-.115]:[-.15,.265,-.105]);arm(1,o.yo?[.31,.338,-.04]:/* yo:1＝両手を横へのばす */cz?[.165,.325,-.1]:[.158,.268,-.112]);
  if(W==='couch')poleM(g,.165,.34,.02,'lance',-1.42);else if(W==='lance')poleM(g,.165,ride?.36:.3,-.12,'lance',ride?-.5:-.05);else if(W==='lanceup')poleM(g,.165,.34,-.12,'lance',-.16);else if(W==='spear')poleM(g,.165,.3,-.12,'lance',-.06);else if(W==='dane')daneM(g,.16,.3,-.125,-.12,-.08);else if(W==='bow')longbowM(g,-.165,.33,-.1,.15,.72);else if(W!=='bare')swordM(g,.165,.285,-.125,ride?-.25:-.1,-.08);
  if(o.sh)shieldM(g,-.17,ride?.29:.3,ride?-.05:-.13,ride?1.1:.45,o.sh,o.sc||'#a83028',o.s2,o.sp,ride?.1:0);
  const hl=o.hl||'nas',sk=o.sk||SKIN;sp(g,.064,sk,0,.478,-.004);
@@ -2010,7 +2023,7 @@ function buildBattle(def){
  const bt={tiles,hl,units,fx};BT=bt;
  const fogC=[new THREE.Color('#1a2244'),new THREE.Color('#e8b890')],hC=[new THREE.Color('#6a7ab8'),new THREE.Color('#ffe0c0')],sC=[new THREE.Color('#8a9aff'),new THREE.Color('#ffb070')];
  const o={g,bt,fog:A?['#1a2244',14,44]:['#dceee0',16,48],cam:H<=10?[0,0,.6,0,16,12]:[0,0,.5,0,17,12.5],
-  update(t){pulse(t);},
+  update(t){pulse(t);fireTick(g,t);},
   setTime(k){if(!A)return;skyD.material.opacity=k;hemi.intensity=.42+.26*k;hemi.color.copy(hC[0]).lerp(hC[1],k);sun.color.copy(sC[0]).lerp(sC[1],k);sun.intensity=.48+.32*k;sun.position.set(6-14*k,10-4*k,-4-2*k);if(scene.fog)scene.fog.color.copy(fogC[0]).lerp(fogC[1],k);}};
  if(def.scene)def.scene(o);
  return o;
@@ -2132,7 +2145,19 @@ function panel(){
  else h='<div class="pm">部隊をタップして動かそう</div>';
  $('#panel').innerHTML=h;
 }
-function render(){spotL();U.forEach(paint);drawHL();panel();$('#turn').textContent='ターン '+F.turn+(BD?'/'+BD.par:'');$('#end').disabled=S.phase!=='p'||S.busy;}
+function render(){spotL();U.forEach(paint);drawHL();panel();$('#turn').textContent='ターン '+F.turn+(BD?'/'+BD.par:'');$('#end').disabled=S.phase!=='p'||S.busy;bCam();}
+/* 戦いのカメラ（km さん 12/29）：移動をえらぶ＝動ける範囲、攻撃をえらぶ＝とどく範囲、攻撃の時＝二つの部隊に寄る。やめた時・行動が終わった時は、もとの画角にもどる。敵のターンは動かさない */
+let BCK='';
+function bBox(L,o={}){let x0=99,x1=-99,z0=99,z1=-99;for(const [x,y] of L){const p=wp(x,y);x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);z0=Math.min(z0,p.z);z1=Math.max(z1,p.z);}
+ const h=SC[curName]&&SC[curName].cam||[0,0,.6,0,16,12],D=Math.hypot(h[4],h[5]),T=2*D*Math.tan(cam.fov*Math.PI/360),tp=$('#battle .top').offsetHeight||52,pn=$('#panel').offsetHeight||158,v=Math.max(.35,(VH-tp-pn)/VH);
+ const s=Math.max((x1-x0+1+(o.m??.9))/(T*cam.aspect),((z1-z0+1)*.8+1.5)/(T*v),o.min||.42);if(s>=.95)return h;const cx=(x0+x1)/2,cz=(z0+z1)/2-.1,q=o.low?[13.2,14.8]:[h[4],h[5]];const t=o.yoko||0;return[cx,.25,cz,Math.sin(t)*q[1]*s,q[0]*s,Math.cos(t)*q[1]*s];}
+function bGo(k,c,d=.5){if(BCK===k)return Promise.resolve();BCK=k;return camTo(c,d);}
+function bCam(){if(!curName.startsWith('battle')||!BT||F.over)return;const u=S.sel,m=S.mode;if(S.phase==='p'){if(m==='sel'&&u&&S.R){const L=[...S.R.keys()].map(unkey);if(S.marks)for(const k of S.marks.keys())L.push(unkey(k));bGo('sel'+u.id+u.x+','+u.y,bBox(L));return;}
+  if(m==='tgt'&&u){const r=S.act==='pila'?(u.rng||2):1,L=[[u.x,u.y]];for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(Math.abs(x-u.x)+Math.abs(y-u.y)<=r)L.push([x,y]);for(const t of S.targets||[])L.push([t.x,t.y]);bGo('tgt'+S.act+u.id+u.x+','+u.y,bBox(L,{min:.46}));return;}
+  if(m==='act'||m==='busy')return;}
+ const c=SC[curName]&&SC[curName].cam;if(c)bGo('',c,.6);}
+const bFight=(a,d)=>bGo('f'+a.id+d.id+F.turn,bBox([[a.x,a.y],[d.x,d.y]],{min:.31,low:1,m:1.3,/* たてにならぶ時は、ななめ横から見て、手前の部隊で相手がかくれないように */yoko:Math.abs(a.y-d.y)>Math.abs(a.x-d.x)?(a.x>W/2?-.72:.72):0}),.45);
+
 function reset(){Object.assign(S,{mode:'idle',sel:null,R:null,marks:null,targets:null,tgt:null,act:null,look:null,danger:null,from:null});}
 
 /* ---------- 動き ---------- */
@@ -2246,7 +2271,7 @@ $('#panel').addEventListener('click',async e=>{
  else if(a==='ok'){await doAttack();return;}
  render();
 });
-async function doAttack(){const a=S.sel,d=S.tgt,t=S.act;S.busy=true;S.targets=null;S.mode='busy';render();await fight(a,d,t);a.done=true;reset();S.busy=false;render();await after();}
+async function doAttack(){const a=S.sel,d=S.tgt,t=S.act;S.busy=true;S.targets=null;S.mode='busy';render();await bFight(a,d);await fight(a,d,t);if(!reduce)await wait(220);a.done=true;reset();S.busy=false;render();await after();}
 async function after(){if(await checkEnd())return;if(U.filter(u=>u.side==='r'&&!u.gone).every(u=>u.done)){await wait(300);await enemyPhase();}else render();}
 $('#end').onclick=async()=>{if(S.phase!=='p'||S.busy)return;poke();reset();U.forEach(u=>{if(u.side==='r')u.done=true;});await enemyPhase();};
 $('#goal').onclick=()=>{poke();goalCard('とじる');};
