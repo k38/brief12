@@ -1,0 +1,15 @@
+# 第11章を足す。ch01.py 〜 ch10.py のあとに動かす
+import os,sys
+H=os.path.dirname(os.path.abspath(__file__));os.chdir(os.path.join(H,'..'))
+exec(open('chapters/lib.py',encoding='utf-8').read())
+C='chapters/c11/';rd=lambda n:open(C+n,encoding='utf-8').read().rstrip('\n')
+exec(rd('data.py'))
+people(PEOPLE);chart(CHART);events(EVENTS);yomi(YOMI);kn(KN);por(POR,NAMES)
+rep("stib:{c:'#8a5a6a',st:'#d8ccb0'}};","stib:{c:'#8a5a6a',st:'#d8ccb0'},"+SPK+"};")
+scene(rd('scenes.js'),"yor:scYor,ord:scOrd")
+mapv(MAPR,LAB,CAM,'',TEXV)
+story(rd('story.js'));battle(rd('battle.js'),BATTLE,LOSE.strip())
+rep("つぎの章：ヨーク（準備中）'}","つぎの章：ヨーク'},\n"+CH)
+rep("${BD.ume&&umeT(u)?","${BD.sagu&&saguT(u)!==null?'<button data-a=\"sagu\" class=\"go2\">川をさぐる</button>':''}${BD.ume&&umeT(u)?")
+rep(" else if(a==='hori'){await doHori(u);return;}"," else if(a==='hori'){await doHori(u);return;}\n else if(a==='sagu'){await doSagu(u);return;}")
+save();print(len(s))

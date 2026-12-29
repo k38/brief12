@@ -4,7 +4,7 @@
 
 ## このゲームでの作り方
 - **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py && python3 chapters/ch08.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
-- ビルドは ch01〜ch10 の順。第11章を足す rep は `つぎの章：ヨーク（準備中）'}` の形。人の id は、前の章と重ならないか確かめる（マティルダは matil）
+- ビルドは ch01〜ch11 の順。第12章を足す rep は `つぎの章：沼の島イーリー（準備中）'}` の形。人の id は、前の章と重ならないか確かめる（マティルダは matil）
 - 公開：`tools/ship.sh "題"`（brief12 に push される）。保存の名前は `william_v1`。
 - 地図：経度 -9〜14・緯度 45〜61（`geo/ext2.js`）。1度 `MK=4`、東西のちぢみ `CF=.6`。変化は kita/vik/nd/mid/val/nige/poi/ved/bri/kuni。
 - 旗：`wi` ウィリアム（青に金の十字）、`fr` フランス王、`gu` ギー。
@@ -37,6 +37,8 @@
 - 第9章の場面：`lon9`(byou/hasi/kou/tou)、`zu9`（地図の台、作業 mawaru）、`wes`(base/toi/kan/furue/soto、作業 taikan)。人 edga/eald/stig/jofr、冠の立ち絵 `wil_o`、人形 `wilo`。
 - 第10章の場面：`exe`(fek/jin/naka/kado/kuzu/kawa/siro)、`ana`（地面の断面、作業 ana）、`wmt`（マティルダの戴冠）。城壁 `exK`・`exMon`・`exKabe(q,z,{ana})`。人 meul/hus10/sisa10。
 - 第10章の戦い：`hori:1`＝歩兵が木の屋根（F）の下から「壁の下をほる」（`doHori`、2か所を `HORI_N` まで。ほる兵 `sap` は2ずつ）。敵がFに入ると2へる。`yane:2`＝Fの上は矢のきずが半分、林の木を出さない。自動は `bot.py 10 hori`。
+- 第11章の場面：`yor`(dura/sima/moe/mori/kawa/yake/xmas/are/hito/tee/yama)、`ord`（本を書くオルデリク）。`yakeA`・`yakeK`＝焼けあと。「北部の荒廃」は遊ばせず、人の死はすがたで見せない。人 walth/liso/orde/vkC。
+- 第11章の戦い：`sagu:1`＝岸（6段め）で「川をさぐる」（`doSagu`）。ほんとうの浅瀬 `AI_I` は、0・4・6列めから毎回えらび、白い波と石で見分ける。見つけたターンは全員もう一度動けて攻+3。自動は `bot.py 11 miru`（正しい浅瀬へ行く）／`attack`（あてずっぽう）。
 - 教会：`juji(0)` ウェストミンスター・`juji(1)` バトル（十字形とまん中の塔。奥行き約11なので、遠くに小さめに置き、塔まで画面に入れる）、`kyokaiEi(0|1)` イングランドの古い小さな教会、`romakyo()` ノルマンディーの村の教会。古代ローマ風の金のモザイク（`kyokaiBz`）は、この2つの国では使わない。中の壁画は `hekiga`。
 - `kiri` は、同じ場面の中で変化を切りかえた時も、霧の近さ・遠さを変える。
 - 第4章の戦い：さく `X` に `ume` で火をつける（`umeC:'y'`、`hiTuke`）。2ターンでもえ落ちて `e`、となりへもうつる。`captN:4`。攻めると6ターン・評価A、何もしないと敗北。
