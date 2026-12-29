@@ -4,4 +4,4 @@
 
 - 遊ぶ：https://k38.github.io/brief12/ （Settings → Pages で main / root を有効にすると表示されます）
 - いま遊べるのは、序章と第1章（全体の計画は、序章＋15章＋終章）。
-- 開発用ファイルは `dev/`、曲は `bgm/`（物語と戦いの曲は、第一回十字軍の曲を仮に使用。勝ち・負け・「政敵」はシリーズ共通）。
+- 開発用ファイルは `dev/`、曲は `bgm/`（物語 Crown of Cold Stone、戦い Blood on the Heath は km さんの曲。勝ち・負け・「政敵」はシリーズ共通）。
