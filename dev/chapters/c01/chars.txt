@@ -4,7 +4,7 @@ KN
  fit:{c:'#7a3a2a',hl:'bare',hr:'#3a2a1e',hs:'bowl',w:'sword',cp:'#5a2a20'},fitk:{c:'#7a3a2a',hl:'nas',w:'lance',sh:'kite',sc:'#8a3a2a',s2:'#e8dcb8',sp:'x'},
  kih:{c:'#d8c07a',hl:'bare',kr:1,hr:'#5a4030',hs:'bowl',be:2,w:'sword',cp:'#3a4a8a'},kih0:{c:'#d8c07a',hl:'bare',kr:1,hr:'#5a4030',hs:'bowl',be:2,w:'bare',cp:'#3a4a8a'},kihk:{c:'#d8c07a',hl:'nas',kr:1,hr:'#5a4030',be:2,w:'sword',sh:'kite',sc:'#3a4a8a',s2:'#e8c04a',sp:'x',cp:'#3a4a8a'},
  fk1:{c:'#3a4a8a',w:'lance',sh:'kite',sc:'#3a4a8a',s2:'#e8c04a',sp:'x'},fk2:{c:'#8a7a3a',w:'lance',sh:'kite',sc:'#e8c04a',s2:'#3a4a8a',sp:'h'},
- guyb:{c:'#5a7a3a',hl:'bare',hr:'#c89a4a',hs:'bowl',w:'bare',cp:'#3c5426'},guyk:{c:'#5a7a3a',hl:'nas',w:'sword',sh:'kite',sc:'#5a7a3a',s2:'#e8dcb8',sp:'h',cp:'#3c5426'},
+ gyb:{c:'#5a7a3a',hl:'bare',hr:'#c89a4a',hs:'bowl',w:'bare',cp:'#3c5426'},guyk:{c:'#5a7a3a',hl:'nas',w:'sword',sh:'kite',sc:'#5a7a3a',s2:'#e8dcb8',sp:'h',cp:'#3c5426'},
  nee:{c:'#3e3e48',hl:'bare',hr:'#2a201a',hs:'bowl',be:2,w:'bare',cp:'#2a2a34'},neek:{c:'#3e3e48',hl:'nas',be:2,hr:'#2a201a',w:'lance',sh:'kite',sc:'#3e3e48',s2:'#d8b04a',sp:'c',cp:'#2a2a34'},
  ren:{c:'#6a4a6a',hl:'bare',hr:'#7a6a5a',hs:'bowl',be:1,w:'bare',cp:'#4a3048'},ren0:{c:'#6a4a6a',hl:'bare',hr:'#7a6a5a',hs:'bowl',be:1,w:'bare'},renk:{c:'#6a4a6a',hl:'nas',w:'lance',sh:'kite',sc:'#6a4a6a',s2:'#e8dcb8',sp:'x'},
  ham:{c:'#8a4a2a',hl:'bare',hr:'#4a2a1a',hs:'bowl',be:2,w:'bare',cp:'#5a3020'},hamk:{c:'#8a4a2a',hl:'nas',be:2,hr:'#4a2a1a',w:'lance',sh:'kite',sc:'#8a4a2a',s2:'#e8dcb8',sp:'w',cp:'#5a3020'},

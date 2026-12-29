@@ -3,14 +3,16 @@
 土台は「ボエモンと第一回十字軍」（k38/brief6、12/29 の main）。十字軍の場面・台本・戦い・記録は取りのぞき、しくみと部品だけを移した（`chapters/strip.py`）。
 
 ## このゲームでの作り方
-- 序章と第1章：`chapters/c01/` を書きかえて `python3 chapters/ch01.py`（`chapters/base.html` から `src.html` を作り直す）→ `python3 build.py` → `node --check /tmp/g.js`。
-- **第2章からは、`src.html` に足す（`chapters/lib.py`）。足したあとは `ch01.py` を動かさない**（足した分が消えるため）。
+- **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
+- 第3章は、`ch02.py`・`c02/` を手本に `ch03.py`・`c03/` を作る（道具は `chapters/lib.py`）。
 - 公開：`tools/ship.sh "題"`（brief12 に push される）。保存の名前は `william_v1`。
 - 地図：経度 -9〜14・緯度 45〜61（`geo/ext2.js`）。1度 `MK=4`、東西のちぢみ `CF=.6`。変化は kita/vik/nd/mid/val/nige/poi/ved/bri/kuni。
 - 旗：`wi` ウィリアム（青に金の十字）、`fr` フランス王、`gu` ギー。
 - 場面：`vik`(base/roro/koro) `fale`(base/kado/kodo/oka) `yk`(tabi/sira/mamo/poi) `neya`(osb/nuke/val) `yoru`(作業) `noka` `mitu` `kake`(base/kata/ryes) `val`(base/tes/orne/haka) `bri`(base/naka) `kyu`。
 - 新しい部品：`ryusen` 竜の頭の長い船、`isiyak` 石の館、`kisaku` 木のさく、`falaise` 岩の上の館、`neDai` 寝台、`seibako` 聖遺物の箱。
 - 第1章の戦い：3ターンめにテソンの3部隊が味方に、4ターンめに王アンリが馬から落ちる（`noriU` で駒を作り直す）、6ターンめにまた乗る、5ターンめにルヌフが去る、7ターンめにネールが前へ、9ターンめから1つおきに敵の騎士が来る。攻めると5ターン・評価B、何もしないと敗北。
+- 第2章の場面：`hiro`(burg/sirase/orl) `rans` `dom`(base/tori/tukai/kara/kou) `aln`(yoru/kawa/ato) `eu`。部品：`yukiM` 雪のまだら、`domIwa` 岩の上の城、`kibasi` 木の橋、`hasiTori` 橋のとりで、`kawaH` 皮。旗 `an` アンジュー伯。
+- 第2章の戦い：2部隊が `I`（とりでの中）に入れば終わり（`capt`・`captN`）。さく `X` は `ume` で引きたおす（`umeF:sakuF` でたおれる動き）。塔の弓兵は `snipe`。6ターンめから助けの騎士。攻めると7ターン・評価A、何もしないと敗北。
 - 立ち絵の `mayu(t)`：t がプラスだと心配顔、マイナスだときびしい顔。
 
 ---
