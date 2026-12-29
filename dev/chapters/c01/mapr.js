@@ -1,0 +1,13 @@
+ const FA=[-.2,48.89],VA=[-1.47,49.51],RY=[-.62,49.32],RO=[1.1,49.44],CA=[-.36,49.18],VD=[-.2,49.12],BR=[.72,49.2],PO=[2.04,48.93];
+ const blu=()=>new THREE.MeshPhongMaterial({color:'#7ab4ff',emissive:'#1f4a9a',depthTest:false,transparent:true}),grn=()=>new THREE.MeshPhongMaterial({color:'#8fdc7a',emissive:'#256a1c',depthTest:false,transparent:true});
+ const R={};
+ R.kita=grp(hring(.0,49.1,'#ffd25a',4.6));
+ R.vik=grp(route([[10.2,57.2],[8.0,57.4],[5.6,55.4],[3.6,53.0],[2.0,51.4],[.9,50.4],[.1,49.7]],red,.3),route([[4.6,59.8],[2.2,58.2],[.8,56.2],[.3,54.2]],red,.3));
+ R.nd=grp(hring(...RO,'#ffd25a',.8));
+ R.mid=grp(...[[-1.5,49.3],[-1.1,48.8],[-.6,49.1],[.1,49.1],[.5,48.8],[1.0,49.0],[1.3,49.7],[.5,49.6],[-.4,48.7]].map(([a,b],i)=>flagM(a,b,['#6a7a3a','#8a5a2a','#5a4a6a','#3f6a5a'][i%4],1.5)));
+ R.val=grp(route([[-.25,48.95],[-.7,49.12],[-1.15,49.25],[-1.4,49.44]],blu(),.075));R.val.add(hring(...FA,'#ffffff',.5),hring(...VA,'#ffd25a',.7));R.val.children[2].userData.at=1;
+ R.nige=grp(route([[-1.45,49.48],[-1.3,49.4],[-1.14,49.37],[-.95,49.37],[-.67,49.33]],blu(),.06),route([[-.6,49.29],[-.5,49.15],[-.4,49.0],[-.24,48.91]],blu(),.06));R.nige.add(hring(...VA,'#ff7a5a',.5),hring(...RY,'#ffd25a',.4),hring(...FA,'#ffd25a',.5));R.nige.children[3].userData.at=1;R.nige.children[4].userData.at=2;
+ R.poi=grp(route([[-.15,48.88],[.5,48.8],[1.2,48.8],[1.95,48.91]],blu(),.09));R.poi.add(hring(...FA,'#ffffff',.5),hring(...PO,'#ffd25a',.7));R.poi.children[2].userData.at=1;
+ R.ved=grp(route([[1.9,48.95],[1.1,48.95],[.4,49.02],[-.1,49.09]],ym,.065),route([[-.19,48.92],[-.12,49.0],[-.16,49.08]],blu(),.06),route([[-1.1,49.2],[-.7,49.12],[-.45,49.08],[-.28,49.11]],grn(),.075));R.ved.add(hring(...VD,'#ffd25a',.4));
+ R.bri=grp(route([[-.12,49.15],[.2,49.2],[.62,49.2]],blu(),.06));R.bri.add(hring(...BR,'#ffd25a',.5));R.bri.children[1].userData.at=1;
+ R.kuni=grp(hring(...RO,'#ffffff',.7));

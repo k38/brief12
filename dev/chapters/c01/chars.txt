@@ -1,0 +1,20 @@
+KN
+ wil:{c:'#2a4f8a',hl:'nas',hr:'#8a4a26',w:'sword',sh:'kite',sc:'#2a4f8a',s2:'#f0c84a',sp:'c',cp:'#1c3560'},wil0:{c:'#2a4f8a',hl:'bare',hr:'#8a4a26',hs:'bowl',w:'bare',cp:'#1c3560'},
+ rofr:{c:'#3a5a7a',hl:'bare',hr:'#7a4424',hs:'bowl',be:1,w:'bare',cp:'#24406e'},osk:{c:'#6a4a3a',hl:'bare',hr:'#6a5a4a',hs:'bowl',be:2,w:'sword'},
+ fit:{c:'#7a3a2a',hl:'bare',hr:'#3a2a1e',hs:'bowl',w:'sword',cp:'#5a2a20'},fitk:{c:'#7a3a2a',hl:'nas',w:'lance',sh:'kite',sc:'#8a3a2a',s2:'#e8dcb8',sp:'x'},
+ kih:{c:'#d8c07a',hl:'bare',kr:1,hr:'#5a4030',hs:'bowl',be:2,w:'sword',cp:'#3a4a8a'},kih0:{c:'#d8c07a',hl:'bare',kr:1,hr:'#5a4030',hs:'bowl',be:2,w:'bare',cp:'#3a4a8a'},kihk:{c:'#d8c07a',hl:'nas',kr:1,hr:'#5a4030',be:2,w:'sword',sh:'kite',sc:'#3a4a8a',s2:'#e8c04a',sp:'x',cp:'#3a4a8a'},
+ fk1:{c:'#3a4a8a',w:'lance',sh:'kite',sc:'#3a4a8a',s2:'#e8c04a',sp:'x'},fk2:{c:'#8a7a3a',w:'lance',sh:'kite',sc:'#e8c04a',s2:'#3a4a8a',sp:'h'},
+ guyb:{c:'#5a7a3a',hl:'bare',hr:'#c89a4a',hs:'bowl',w:'bare',cp:'#3c5426'},guyk:{c:'#5a7a3a',hl:'nas',w:'sword',sh:'kite',sc:'#5a7a3a',s2:'#e8dcb8',sp:'h',cp:'#3c5426'},
+ nee:{c:'#3e3e48',hl:'bare',hr:'#2a201a',hs:'bowl',be:2,w:'bare',cp:'#2a2a34'},neek:{c:'#3e3e48',hl:'nas',be:2,hr:'#2a201a',w:'lance',sh:'kite',sc:'#3e3e48',s2:'#d8b04a',sp:'c',cp:'#2a2a34'},
+ ren:{c:'#6a4a6a',hl:'bare',hr:'#7a6a5a',hs:'bowl',be:1,w:'bare',cp:'#4a3048'},ren0:{c:'#6a4a6a',hl:'bare',hr:'#7a6a5a',hs:'bowl',be:1,w:'bare'},renk:{c:'#6a4a6a',hl:'nas',w:'lance',sh:'kite',sc:'#6a4a6a',s2:'#e8dcb8',sp:'x'},
+ ham:{c:'#8a4a2a',hl:'bare',hr:'#4a2a1a',hs:'bowl',be:2,w:'bare',cp:'#5a3020'},hamk:{c:'#8a4a2a',hl:'nas',be:2,hr:'#4a2a1a',w:'lance',sh:'kite',sc:'#8a4a2a',s2:'#e8dcb8',sp:'w',cp:'#5a3020'},
+ gri:{c:'#4a5a4a',hl:'bare',hr:'#5a4a3a',hs:'bowl',w:'bare'},rk1:{c:'#5a6a3a',w:'lance',sh:'kite',sc:'#6a7a3a',s2:'#e8dcb8',sp:'x'},rk2:{c:'#6a5240',w:'lance',sh:'kite',sc:'#8a6a3a',s2:'#3a3028',sp:'c'},rk3:{c:'#4a5a5a',w:'lance',sh:'kite',sc:'#3f6a5a',s2:'#e8dcb8',sp:'w'},rks:{c:'#6a5a3a',w:'spear',sh:'kite',sc:'#6a7a3a',s2:'#e8dcb8',sp:'h'},
+ tes:{c:'#c87a2a',hl:'nas',hr:'#6a4a2a',be:1,w:'lanceup',sh:'kite',sc:'#c87a2a',s2:'#f0e6d0',sp:'x',cp:'#8a4e18'},tk1:{c:'#c87a2a',w:'lanceup',sh:'kite',sc:'#c87a2a',s2:'#f0e6d0',sp:'x'},tk2:{c:'#8a6a4a',w:'lanceup',sh:'kite',sc:'#e8dcc0',s2:'#c87a2a',sp:'w'},
+ hub:{c:'#7a6a4a',hl:'bare',hr:'#a8a29a',hs:'bowl',be:2,w:'bare'},hs1:{c:'#8a5a3a',hl:'bare',hr:'#7a5a3a',hs:'bowl',w:'sword'},hs2:{c:'#5a6a7a',hl:'bare',hr:'#8a6a42',hs:'bowl',w:'sword'},hs3:{c:'#6a7a5a',hl:'bare',hr:'#7a5a3a',hs:'bowl',w:'sword'},
+ rol:{c:'#7a3a2a',hl:'bare',hr:'#c88a44',hs:'long',be:2,w:'sword',cp:'#6a5a48'},vk0:{c:'#5a6a5a',hl:'bare',hr:'#a8743a',hs:'long',be:2,w:'bare'},vk1:{c:'#6a4a3a',hl:'rnd',hr:'#c89a54',be:2,w:'spear',sh:'round',sc:'#a83028',s2:'#e8d8a8',sp:'h'},vk2:{c:'#4a5a6a',hl:'rnd',hr:'#a8743a',be:2,w:'spear',sh:'round',sc:'#2f5a7a',s2:'#e8d8a8'},vk3:{c:'#7a6a4a',hl:'rnd',hr:'#7a4a2a',be:1,w:'dane',sh:'round',sc:'#c8a040',s2:'#5a3a2a',sp:'h'}
+NB
+ rofd:{c:'#2a4f8a',f:'#e8dcc0',hr:'#7a4424',hat:'cor',hs:'bowl',be:1},osb:{c:'#6a4a3a',f:'#d8c49a',hr:'#6a5a4a',hs:'bowl',be:2},gil:{c:'#4a6a4a',f:'#d8c49a',hr:'#8a6a3a',hs:'bowl',be:1},ala:{c:'#6a3a5a',f:'#e8dcc4',hr:'#3a2a20',hs:'bowl',be:2},tur:{c:'#5a5a62',f:'#c8bca0',hr:'#b8b0a4',hs:'bowl',be:1},kin:{c:'#8a6a1e',f:'#e8dcc4',hr:'#a87a4a',hat:'crown',hs:'bob',be:1},kinh:{c:'#3a4a8a',f:'#e8c878',hr:'#5a4030',hat:'crown',hs:'bowl',be:2},
+ON
+ herl:{c:'#8a5a6a',c2:'#6a4450',hr:'#8a4a26',zu:'#f0e8d8'},
+HT
+ wilb:{c:'#6a8aba',h:'#7a6a5a',hr:'#a85a30'},wilc:{c:'#2a4f8a',h:'#6a5a4a',hr:'#9a5228'},wilt:{c:'#2a4f8a',h:'#6a5a4a',hr:'#8a4a26'},guyt:{c:'#5a7a3a',h:'#6a5a4a',hr:'#c89a4a'},fitt:{c:'#7a3a2a',h:'#5a4a3a',hr:'#3a2a1e'},walt:{c:'#7a6a3e',h:'#4a4438',hr:'#8a4a26',be:1},nof:{c:'#8a7a5a',h:'#5a4a3a',hr:'#a8a098',be:1},gol:{c:'#c8a030',h:'#8a3a5a',hood:'#a83a5a'},jun:{c:'#6a5a44',h:'#5a4a3a',hr:'#6a4a2a',be:1,hood:'#5a4c3a'},

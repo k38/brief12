@@ -1,0 +1,1 @@
+const NAMES={wil:'ウィリアム',wil_k:'ウィリアム',wil_c:'ウィリアム',rollo:'ロロ',robf:'父ロベール',herl:'エルレーヴァ',osb:'オズベルン',walt:'ゴーティエ',guy_c:'ギー',guy:'ギー',golet:'ゴレ',hubert:'ユベール',henri:'王アンリ',henri_k:'王アンリ',fitz:'ギヨーム',neel:'ネール',neel_k:'ネール',renouf:'ルヌフ',hamon:'歯のアモン',tesson:'ラウール・テソン',nofu:'農家の主人',sikyo:'司教',kerai:'家来'};/*NAMES*/
