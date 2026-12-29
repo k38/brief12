@@ -29,6 +29,8 @@ ASAU="""()=>{const {U,S,F}=window.__gal();const u=S.sel;if(!S.R||F.asa!==undefin
 # nigasu＝第13章用：荷車とけが人は「林の道」へ、いちばん近い道で。宝は、敵が2部隊以上近いときにすてる。ほかは、敵と荷車のあいだで戦い、のちに橋の南へ
 NIGA="""()=>{const {U,S,F,MAP}=window.__gal();const u=S.sel;if(!S.R)return null;const at=(x,y)=>U.find(o=>!o.gone&&o.x===x&&o.y===y),E=U.filter(e=>!e.gone&&e.side==='e'),C=U.filter(o=>o.ref&&!o.gone);let b=null;const d={},q=[];MAP.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='u'){d[x+','+y]=0;q.push([x,y]);}}));while(q.length){q.sort((a,b)=>d[a]-d[b]);const [x,y]=q.shift();for(const [a,c] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+c,k=X+','+Y;if(!MAP[Y]||!MAP[Y][X]||'QR'.includes(MAP[Y][X])||k in d)continue;d[k]=d[x+','+y]+('rF'.includes(MAP[Y][X])?2:1);q.push([X,Y]);}}
  for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);if(at(x,y)&&at(x,y)!==u)continue;let s;if(u.ref)s=d[kk]??99;else{const D=E.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)),m=D.length?Math.min(...D):3,cy=C.length?Math.min(...C.map(c=>c.y)):9;s=u.pila>0?Math.abs(m-2)*2:m;if(!u.pila&&m===1)s-=E.filter((e,i)=>D[i]===1).reduce((a,e)=>Math.max(a,(30-e.hp)/12),0);s+=Math.abs(y-(cy-1))*.7;if(u.ld&&u.hp<18)s=-m;if('nr'.includes(MAP[y][x])&&C.some(c=>c.y<6))s+=4;}if(!b||s<b.s)b={s,x,y};}return b?[b.x,b.y]:[u.x,u.y];}"""
+# uma＝第14章用：王が馬から落ちたら、トキが王のとなりへ行って「馬をわたす」。王とルーファスは「陣への道」へ。歩兵は、さくの切れ目へ  aruku＝馬をわたさない
+UMAU="""()=>{const {U,S,F,MAP}=window.__gal();const u=S.sel;if(!S.R)return null;const at=(x,y)=>U.find(o=>!o.gone&&o.x===x&&o.y===y),E=U.filter(e=>!e.gone&&e.side==='e'),h=U.find(o=>o.id==='hero');let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);if(at(x,y)&&at(x,y)!==u)continue;let s;const D=E.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)),m=D.length?Math.min(...D):9;if(F.cart&&(u.id==='hero'||u.id==='ru'))s=(9-y)*3+Math.max(0,2-x,x-5)*2-m*.1;else if(F.cart&&u.id==='tk'&&u.cav&&!h.cav&&!window.__aruku)s=Math.abs(x-h.x)+Math.abs(y-h.y);else{s=u.pila>0?Math.abs(m-2)*2:m;if(!u.pila&&m===1)s-=E.filter((e,i)=>D[i]===1).reduce((a,e)=>Math.max(a,(30-e.hp)/12),0);if(!F.cart&&u.id==='tk')s+=Math.abs(x-h.x)+Math.abs(y-h.y);if(F.cart&&!u.pila)s+=Math.abs(y-6)*.8;if(u.ld)s=-m*.3+(y<4?3:0)+(m===1?-.5:0);}if(!b||s<b.s)b={s,x,y};}return b?[b.x,b.y]:[u.x,u.y];}"""
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=await b.new_page(viewport={'width':390,'height':760},reduced_motion='reduce')
@@ -40,6 +42,7 @@ async def main():
     CAPT={'2':"{c:'I',ids:['s1','s2','k1','fi','ro']}",'12':"{c:'I',ids:['s1','s2','d1','g1','li']}",'4':"{c:'I',ids:['s1','s2','fi','ro','hu']}",'11':"{c:'I',ids:['li','k2','s1','s2']}",'19':"{c:'I',ids:['k1','k2','f1','f2']}"}.get(CI)
     if CAPT and MODE=='attack': await pg.evaluate('()=>{window.__capt='+CAPT+'}')
     if MODE=='miru': await pg.evaluate("()=>{window.__miru=1;window.__capt={c:'I',ids:['li','k1','k2','s1','s2','g1']}}")
+    if MODE=='aruku': await pg.evaluate('()=>{window.__aruku=1}')
     lt=None;btn=lambda a:pg.evaluate(f"()=>document.querySelector('#panel button[data-a={a}]').click()")
     async def shot(f): await pg.evaluate('()=>{window.__nodraw=0}');await pg.wait_for_timeout(700);await pg.screenshot(path=f);await pg.evaluate('()=>{window.__nodraw=1}')
     for step in range(900):
@@ -63,7 +66,7 @@ async def main():
       if st[1]=='idle':
         r=await pg.evaluate(PICK)
         if not r: await pg.wait_for_timeout(300);continue
-        await pg.evaluate(f"()=>window.__gal().onTile({r[0]},{r[1]})");await pg.wait_for_timeout(150);d=r if MODE=='hold' else zz if (zz:=(await pg.evaluate(ASAU) if CI=='11' else None)) else await pg.evaluate(UME) if MODE=='ume' else await pg.evaluate(NIGA) if MODE in ('nigasu','sute') else await pg.evaluate(HORU) if MODE=='hori' else await pg.evaluate(NIGU) if MODE=='nige' else await pg.evaluate(OIU) if MODE=='oi' else await pg.evaluate(DEST,MODE=='fire')
+        await pg.evaluate(f"()=>window.__gal().onTile({r[0]},{r[1]})");await pg.wait_for_timeout(150);d=r if MODE=='hold' else zz if (zz:=(await pg.evaluate(ASAU) if CI=='11' else None)) else await pg.evaluate(UMAU) if MODE in ('uma','aruku') else await pg.evaluate(UME) if MODE=='ume' else await pg.evaluate(NIGA) if MODE in ('nigasu','sute') else await pg.evaluate(HORU) if MODE=='hori' else await pg.evaluate(NIGU) if MODE=='nige' else await pg.evaluate(OIU) if MODE=='oi' else await pg.evaluate(DEST,MODE=='fire')
         if d: await pg.evaluate(f"()=>window.__gal().onTile({d[0]},{d[1]})")
         await pg.wait_for_timeout(500);continue
       if st[1]=='act':
@@ -75,6 +78,7 @@ async def main():
           if 'hori' in bt and MODE!='hold': await btn('hori');await pg.wait_for_timeout(1800);continue
           if 'sagu' in bt and MODE!='hold': await btn('sagu');print('  さぐった',st[3]);await pg.wait_for_timeout(2200);continue
           if 'soda' in bt and MODE!='hold': await btn('soda');await pg.wait_for_timeout(900);continue
+          if 'uma' in bt and MODE!='aruku': await btn('uma');print('  馬をわたした',st[3]);await pg.wait_for_timeout(2500);continue
           if 'sute' in bt and (MODE=='sute' and st[3]>=2 or MODE=='nigasu') and (MODE=='sute' or await pg.evaluate("()=>{const {U,S}=window.__gal();const u=S.sel;return U.filter(e=>e.side==='e'&&!e.gone&&Math.abs(e.x-u.x)+Math.abs(e.y-u.y)<=3).length>=2}")): await btn('sute');print('  宝をすてた',st[3]);await pg.wait_for_timeout(1500);continue
           if 'ume' in bt and CI=='13' and await pg.evaluate("()=>window.__gal().U.some(c=>c.side==='r'&&!c.gone&&c.y<6)"): await btn('wait');continue
           if 'kabu' in bt and MODE!='nokabu': await btn('kabu');print('  かぶとを上げた',st[3]);await pg.wait_for_timeout(2500);continue

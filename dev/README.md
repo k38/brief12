@@ -4,7 +4,7 @@
 
 ## このゲームでの作り方
 - **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py && python3 chapters/ch07.py && python3 chapters/ch08.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
-- ビルドは ch01〜ch13 の順。第14章を足す rep は `つぎの章：父と息子（準備中）'}` の形。人の id は、前の章と重ならないか確かめる（マティルダは matil）
+- ビルドは ch01〜ch14 の順。第15章を足す rep は `つぎの章：すべてを書きとめよ（準備中）'}` の形。人の id は、前の章と重ならないか確かめる（マティルダは matil）
 - 公開：`tools/ship.sh "題"`（brief12 に push される）。保存の名前は `william_v1`。
 - 地図：経度 -9〜14・緯度 45〜61（`geo/ext2.js`）。1度 `MK=4`、東西のちぢみ `CF=.6`。変化は kita/vik/nd/mid/val/nige/poi/ved/bri/kuni。
 - 旗：`wi` ウィリアム（青に金の十字）、`fr` フランス王、`gu` ギー。
@@ -43,6 +43,8 @@
 - 第12章の戦い：`soda:1`＝歩兵が目の前（上）の沼 M を枝の道 n にする（`doSoda`、1ターンに `SODA_N` 回まで）。アシ F は、`HI_T` のターンに「こげくさい」、つぎのターンに火（−10）。自動は `bot.py 12 attack`。
 - 第13章の場面：`utg`(base 宴/kok 告白/nor/oka/jin/ato/ame/rob)。宴の場面の曲は `bgm:'senate'`（政敵）。`nibaS(1|0)`＝荷車、`dolS`＝ドルの町。人 rald/roje/emma/robe/phil_o（大人のフィリップ）。
 - 第13章の戦い：`esc:4`＝`ref` の部隊（荷車 `nib`・けが人）を4つ `u` へのがす。`sute:1`＝「宝をすてる」（移+1・体力−8、3マス以内の敵は `toru` で1ターン止まる）。`ume` を使って橋 n を落とす。自動は `bot.py 13 nigasu`／`sute`。
+- 第14章の場面：`ger`(base レーグルの宿/mizu 水がふる/yoru/gin/oko/jo/koe/toki/te/naka/sho 本を写す部屋)。`gerJo`＝丘の上の石の城。作業 `WORKS.kiroku`＝三つの本をくらべる。人 rufu/hens/sams/toki。
+- 第14章の戦い：`uma:1`＝3ターンめに王が馬から落ちる（移1、体力−14）。それまで王は y>5 へ下がれない（`reach`）。トキ `tk` が王のとなりで「馬をわたす」（`doUma`）と、王は移5にもどり、すぐ動ける。`esc:2`＋`escW:1`＝`F.cart` のあと、`ref` のついた王とルーファスを `u` へ。のがれた大将（`left`）は負けにしない。`escP`＝にげた時の言葉。自動は `bot.py 14 uma`／`aruku`（馬をわたさない＝負けるはず）。
 - 教会：`juji(0)` ウェストミンスター・`juji(1)` バトル（十字形とまん中の塔。奥行き約11なので、遠くに小さめに置き、塔まで画面に入れる）、`kyokaiEi(0|1)` イングランドの古い小さな教会、`romakyo()` ノルマンディーの村の教会。古代ローマ風の金のモザイク（`kyokaiBz`）は、この2つの国では使わない。中の壁画は `hekiga`。
 - `kiri` は、同じ場面の中で変化を切りかえた時も、霧の近さ・遠さを変える。
 - 第4章の戦い：さく `X` に `ume` で火をつける（`umeC:'y'`、`hiTuke`）。2ターンでもえ落ちて `e`、となりへもうつる。`captN:4`。攻めると6ターン・評価A、何もしないと敗北。
