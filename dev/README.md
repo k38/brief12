@@ -3,8 +3,8 @@
 土台は「ボエモンと第一回十字軍」（k38/brief6、12/29 の main）。十字軍の場面・台本・戦い・記録は取りのぞき、しくみと部品だけを移した（`chapters/strip.py`）。
 
 ## このゲームでの作り方
-- **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
-- 第6章は、戦いがあるので `ch04.py`・`c04/` を手本に `ch06.py`・`c06/` を作る。戦いのない章は `ch05.py`（`battle:null`＋`did/learn/next`）（道具は `chapters/lib.py`）。
+- **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py && python3 chapters/ch04.py && python3 chapters/ch05.py && python3 chapters/ch06.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
+- 第7章は、`ch06.py`・`c06/` を手本に `ch07.py`・`c07/` を作る（`ch06.py` の `rep("つぎの章…")` の行は、第6章の `next` の後ろに足す形に直す）。戦いのない章は `ch05.py`（`battle:null`＋`did/learn/next`）（道具は `chapters/lib.py`）。
 - 公開：`tools/ship.sh "題"`（brief12 に push される）。保存の名前は `william_v1`。
 - 地図：経度 -9〜14・緯度 45〜61（`geo/ext2.js`）。1度 `MK=4`、東西のちぢみ `CF=.6`。変化は kita/vik/nd/mid/val/nige/poi/ved/bri/kuni。
 - 旗：`wi` ウィリアム（青に金の十字）、`fr` フランス王、`gu` ギー。
@@ -22,6 +22,8 @@
 - 第5章の場面：`kari` 冬の森、`hiro:kaigi`・`hiro:hatam`（c02 の中）、`sui` ほうき星、`zo`(base/fune 作業/dekita/mora) `hama5`(base/ame/gyo/kaze) `umi5`(yoru・naka 作業/hitori/kita)。部品：`fune5` よろい張りの船（`funeB` 0 竜骨〜8 帆柱）、`awa5` 船のまわりの波、`kazami` 風見。
 - **物語のカメラ**：`sLine(l)`→`sCam(寄り,右,上,角度,秒)`（base.html の `nextLine` の前）。話す人の側へ少し寄る。ナレーションはゆっくり。台本に `cam:[…]` で1行だけ指定。作業は `wkAsk`・`wkOk`・`wkGauge` の中。地図・戦い・動きをへらす設定では動かない。寄るほど、人が会話の枠にかくれないように見る所を下げる。
 - `yukaI`（石の床）は石を1枚ずつ＋`isiTex` の絵を重ねる。`seibako(0)` は台なしの聖遺物箱。`msm` はモン・サン・ミシェル（11世紀の教会。とがった塔はまだない）。
+- 第6章の場面：`peve`(base/koro/tori) `hes`(meshi/base/tuti 作業/siro/jin/mori/ato/tukai/yoi) `mura6`。部品：`motte()` 土の山と木の城（`userData.dan(n)`：1〜6 土の層、6.5 塔の骨組み、7 塔、8 上のさくと旗）、`romaK` ローマの砦（れんがの段はローマ時代のものなので入れてよい）。土地の人は `sak0〜3`・`saks`・`saks0`・`sakw`・`sakc`。
+- 第6章の戦い：`holdT:6` を守りぬく。敵は下から（`face` で向きを決める）。`umeX:'s'`（さくの切れ目）に、となりの歩兵が「さくを立てる」（`umeU` で騎馬は不可、`umeC:'Q'`）。さくのすぐ外の敵が、ターンごとにこわす（`SAKU6` の `hp`、おのは2）。`B` に敵が入ると負け。目安：さくを立てて守る（`bot.py 6 ume`）と評価S、動かずに戦うだけ（hold）・何もしない（end）は敗北、打って出る（attack）と評価Dで失格。
 - 第4章の戦い：さく `X` に `ume` で火をつける（`umeC:'y'`、`hiTuke`）。2ターンでもえ落ちて `e`、となりへもうつる。`captN:4`。攻めると6ターン・評価A、何もしないと敗北。
 - **戦いのカメラ（km さん 12/29）**：`bCam`（`render` から呼ぶ）と `bFight`。移動をえらぶ＝動ける範囲、攻撃をえらぶ＝とどく範囲、攻撃の時＝二つの部隊へ寄る（たてにならぶ時は、ななめ横から）。やめた時・終わった時は、もとへ。敵のターンは動かさない。写真は `tests/zoom.py 章`。
 - **戦いの川（km さん 12/29）**：`kawaBan(g,奥の岸,手前の岸,[明るい水,暗い水],{…})`。水の色はマスの色 `R` と同じにする。`gap` 橋、`oku` 盤のうしろまで水、`isi` 浅瀬の石、`mashi` 潮がみちた時の1段。

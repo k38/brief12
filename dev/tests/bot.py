@@ -1,4 +1,4 @@
-# 戦闘を最後まで自動で遊ぶ単純なbot。python3 bot.py 章番号 [attack|fire|hold|end]   hold＝動かずに射る・戦う（守る戦い用） end＝ターン終了だけ（負けるはず）
+# 戦闘を最後まで自動で遊ぶ単純なbot。python3 bot.py 章番号 [attack|fire|hold|end|ume]   hold＝動かずに射る・戦う（守る戦い用） end＝ターン終了だけ（負けるはず）
 #  attack＝オレンジの輪の敵をめざす  fire＝火のゆるしが出たら、1部隊が屋敷へ行って火をつける（第1章）
 import asyncio,sys
 from playwright.async_api import async_playwright
@@ -15,6 +15,8 @@ DEST="""(fire)=>{const {U,S,F,MAP}=window.__gal();if(!S.R)return null;const u=S.
   if(D(es)===1)s-=es.filter(e=>Math.abs(e.x-x)+Math.abs(e.y-y)===1).some(e=>e.ridge||U.some(o=>o.side==='r'&&!o.gone&&o!==u&&Math.abs(o.x-e.x)+Math.abs(o.y-e.y)===1))?1.5:.4;
   if(fire&&hs&&F.turn>=2&&!F.burn&&near.includes(u))s=Math.abs(x-hs[0])+Math.abs(y-hs[1]);
   if(vip)s+=.35*(Math.abs(vip.x-x)+Math.abs(vip.y-y));if(MAP.some(r=>r.includes('k'))&&y<(u.id==='hero'?7:4))s+=20;if(F.cart&&F.fr!==undefined&&y<=F.fr+1&&V)s+=6;if(weak)s=-D(es);if(MAP[y][x]==='r')s+=.4;if(!best||s<best.s)best={s,x,y};}return [best.x,best.y]}"""
+# ume＝城を守る戦い（第6章）用：歩兵が、さくの切れ目の内がわへ行って「さくを立てる」。すきまがなければ、いちばん近い敵の内がわで戦う
+UME="""()=>{const {U,S,MAP}=window.__gal();const u=S.sel;if(!S.R)return null;const at=(x,y)=>U.find(o=>!o.gone&&o.x===x&&o.y===y);const es=U.filter(e=>!e.gone&&e.side==='e');let b=null;for(const kk of S.R.keys()){const [x,y]=kk.split(',').map(Number);if(y>3||(at(x,y)&&at(x,y)!==u))continue;const op=c=>MAP[4][c]==='s'&&!at(c,4);let s=0;if(!u.cav&&y===3&&op(x))s-=20;else if(!u.cav){const g=[1,2,5,6].filter(op);s+=g.length?Math.min(...g.map(c=>Math.abs(c-x)+Math.abs(3-y))):0;}const D=Math.min(...es.map(e=>Math.abs(e.x-x)+Math.abs(e.y-y)));if(u.pila>0)s+=Math.abs(D-2)*.8;else if(D===1)s-=u.hp>12?3:-3;else s+=D*.3;if(u.ld&&u.hp<16)s-=D*2;if(!b||s<b.s)b={s,x,y};}return b?[b.x,b.y]:[u.x,u.y];}"""
 async def main():
   async with async_playwright() as p:
     b=await p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=await b.new_page(viewport={'width':390,'height':760},reduced_motion='reduce')
@@ -48,7 +50,7 @@ async def main():
       if st[1]=='idle':
         r=await pg.evaluate(PICK)
         if not r: await pg.wait_for_timeout(300);continue
-        await pg.evaluate(f"()=>window.__gal().onTile({r[0]},{r[1]})");await pg.wait_for_timeout(150);d=r if MODE=='hold' else await pg.evaluate(DEST,MODE=='fire')
+        await pg.evaluate(f"()=>window.__gal().onTile({r[0]},{r[1]})");await pg.wait_for_timeout(150);d=r if MODE=='hold' else await pg.evaluate(UME) if MODE=='ume' else await pg.evaluate(DEST,MODE=='fire')
         if d: await pg.evaluate(f"()=>window.__gal().onTile({d[0]},{d[1]})")
         await pg.wait_for_timeout(500);continue
       if st[1]=='act':
