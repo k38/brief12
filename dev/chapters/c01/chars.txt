@@ -17,4 +17,4 @@ NB
 ON
  herl:{c:'#8a5a6a',c2:'#6a4450',hr:'#8a4a26',zu:'#f0e8d8'},
 HT
- wilb:{c:'#6a8aba',h:'#7a6a5a',hr:'#a85a30'},wilc:{c:'#2a4f8a',h:'#6a5a4a',hr:'#9a5228'},wilt:{c:'#2a4f8a',h:'#6a5a4a',hr:'#8a4a26'},guyt:{c:'#5a7a3a',h:'#6a5a4a',hr:'#c89a4a'},fitt:{c:'#7a3a2a',h:'#5a4a3a',hr:'#3a2a1e'},walt:{c:'#7a6a3e',h:'#4a4438',hr:'#8a4a26',be:1},nof:{c:'#8a7a5a',h:'#5a4a3a',hr:'#a8a098',be:1},gol:{c:'#c8a030',h:'#8a3a5a',hood:'#a83a5a'},jun:{c:'#6a5a44',h:'#5a4a3a',hr:'#6a4a2a',be:1,hood:'#5a4c3a'},
+ wilb:{ko:1,c:'#6a8aba',h:'#7a6a5a',hr:'#a85a30'},wilc:{ko:2,c:'#2a4f8a',h:'#6a5a4a',hr:'#9a5228'},wilt:{ko:3,c:'#2a4f8a',h:'#6a5a4a',hr:'#8a4a26'},guyt:{ko:3,c:'#5a7a3a',h:'#6a5a4a',hr:'#c89a4a'},fitt:{ko:3,c:'#7a3a2a',h:'#5a4a3a',hr:'#3a2a1e'},walt:{c:'#7a6a3e',h:'#4a4438',hr:'#8a4a26',be:1},nof:{c:'#8a7a5a',h:'#5a4a3a',hr:'#a8a098',be:1},gol:{c:'#c8a030',h:'#8a3a5a',hood:'#a83a5a'},jun:{c:'#6a5a44',h:'#5a4a3a',hr:'#6a4a2a',be:1,hood:'#5a4c3a'},
