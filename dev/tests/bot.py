@@ -34,7 +34,7 @@ async def main():
     await pg.evaluate("localStorage.setItem('william_v1',JSON.stringify({clear:{},best:{},seen:{ev:{},pp:{},intro:1}}))")
     await pg.reload();await pg.wait_for_timeout(2500);await pg.add_style_tag(content='#dbgB{display:none!important}')
     await pg.click('#bB');await pg.wait_for_timeout(300);await pg.click(f'#card button[data-v=b{CI}]')
-    CAPT={'2':"{c:'I',ids:['s1','s2','k1','fi','ro']}",'4':"{c:'I',ids:['s1','s2','fi','ro','hu']}",'11':"{c:'I',ids:['li','k2','s1','s2']}",'19':"{c:'I',ids:['k1','k2','f1','f2']}"}.get(CI)
+    CAPT={'2':"{c:'I',ids:['s1','s2','k1','fi','ro']}",'12':"{c:'I',ids:['s1','s2','d1','g1','li']}",'4':"{c:'I',ids:['s1','s2','fi','ro','hu']}",'11':"{c:'I',ids:['li','k2','s1','s2']}",'19':"{c:'I',ids:['k1','k2','f1','f2']}"}.get(CI)
     if CAPT and MODE=='attack': await pg.evaluate('()=>{window.__capt='+CAPT+'}')
     if MODE=='miru': await pg.evaluate("()=>{window.__miru=1;window.__capt={c:'I',ids:['li','k1','k2','s1','s2','g1']}}")
     lt=None;btn=lambda a:pg.evaluate(f"()=>document.querySelector('#panel button[data-a={a}]').click()")
@@ -71,6 +71,7 @@ async def main():
           if 'nige' in bt and MODE=='nige' and await pg.evaluate("()=>window.__gal().U.filter(u=>u.side==='r'&&!u.gone&&!u.done&&u.id!=='hero').length===0"): await btn('nige');print('  にげるふり',st[3]);await pg.wait_for_timeout(3000);continue
           if 'hori' in bt and MODE!='hold': await btn('hori');await pg.wait_for_timeout(1800);continue
           if 'sagu' in bt and MODE!='hold': await btn('sagu');print('  さぐった',st[3]);await pg.wait_for_timeout(2200);continue
+          if 'soda' in bt and MODE!='hold': await btn('soda');await pg.wait_for_timeout(900);continue
           if 'kabu' in bt and MODE!='nokabu': await btn('kabu');print('  かぶとを上げた',st[3]);await pg.wait_for_timeout(2500);continue
           if 'ume' in bt and MODE!='hold': await btn('ume');print('  うめた',st[3]);await pg.wait_for_timeout(900);continue
           if 'feint' in bt and MODE!='hold': await btn('feint');print('  退くふり');await pg.wait_for_timeout(2500);continue
