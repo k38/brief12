@@ -2640,7 +2640,7 @@ function scoreHTML(c){return `<div class="sc"><div class="gr ${c.g}">${c.g}</div
 async function countUp(el,bar,v,d=.9){await tween(d,k=>{const e=ease(k);el.textContent=Math.round(v*e);bar.style.width=(v*e)+'%';});el.textContent=v;bar.style.width=v+'%';}
 function resultDialog(sc,why){return new Promise(async res=>{
  const r=$('#res'),g=$('#rgl'),go=$('#rgo'),v1=Math.round(sc.sp/40*100),v2=Math.round(sc.r*100);
- $('#rh').textContent=BD.winH||'勝利';$('#rs1').textContent=0;$('#rs2').textContent=0;$('#rs1b').style.width=0;$('#rs2b').style.width=0;
+ $('#rh').textContent=BD.winH||'勝利';/* 見出しは1行に：文字の数に合わせて小さくする */{const n=(BD.winH||'勝利').length,h=$('#rh');h.style.whiteSpace='nowrap';if(n>4){h.style.letterSpacing='.08em';h.style.textIndent='.08em';h.style.fontSize=`min(${(62/n).toFixed(1)}vw,${Math.round(250/n)}px)`;}else h.style.letterSpacing=h.style.textIndent=h.style.fontSize='';}$('#rs1').textContent=0;$('#rs2').textContent=0;$('#rs1b').style.width=0;$('#rs2b').style.width=0;
  $('#rs1s').textContent=`${F.turn}ターン（目安 ${BD.par}）`;$('#rs2s').textContent=`退いた部隊 ${sc.lost}`;
  g.className='';g.textContent=sc.g;$('#rnote').textContent='';go.classList.remove('on');r.classList.add('on');
  let skip=false;r.onclick=()=>{skip=true;};
