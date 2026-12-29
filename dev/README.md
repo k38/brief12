@@ -3,8 +3,8 @@
 土台は「ボエモンと第一回十字軍」（k38/brief6、12/29 の main）。十字軍の場面・台本・戦い・記録は取りのぞき、しくみと部品だけを移した（`chapters/strip.py`）。
 
 ## このゲームでの作り方
-- **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
-- 第3章は、`ch02.py`・`c02/` を手本に `ch03.py`・`c03/` を作る（道具は `chapters/lib.py`）。
+- **`src.html` は、じかに書きかえない。** 章ごとのファイル `chapters/c01/`・`c02/` を直して、`python3 chapters/ch01.py && python3 chapters/ch02.py && python3 chapters/ch03.py`（章がふえたら、続けて順に）→ `python3 build.py` → `node --check /tmp/g.js`。`chapters/base.html` から毎回作り直す。
+- 第4章は、`ch03.py`・`c03/` を手本に `ch04.py`・`c04/` を作る（道具は `chapters/lib.py`）。
 - 公開：`tools/ship.sh "題"`（brief12 に push される）。保存の名前は `william_v1`。
 - 地図：経度 -9〜14・緯度 45〜61（`geo/ext2.js`）。1度 `MK=4`、東西のちぢみ `CF=.6`。変化は kita/vik/nd/mid/val/nige/poi/ved/bri/kuni。
 - 旗：`wi` ウィリアム（青に金の十字）、`fr` フランス王、`gu` ギー。
@@ -13,6 +13,9 @@
 - 第1章の戦い：3ターンめにテソンの3部隊が味方に、4ターンめに王アンリが馬から落ちる（`noriU` で駒を作り直す）、6ターンめにまた乗る、5ターンめにルヌフが去る、7ターンめにネールが前へ、9ターンめから1つおきに敵の騎士が来る。攻めると5ターン・評価B、何もしないと敗北。
 - 第2章の場面：`hiro`(burg/sirase/orl) `rans` `dom`(base/tori/tukai/kara/kou) `aln`(yoru/kawa/ato) `eu`。部品：`yukiM` 雪のまだら、`domIwa` 岩の上の城、`kibasi` 木の橋、`hasiTori` 橋のとりで、`kawaH` 皮。旗 `an` アンジュー伯。
 - 第2章の戦い：2部隊が `I`（とりでの中）に入れば終わり（`capt`・`captN`）。さく `X` は `ume` で引きたおす（`umeF:sakuF` でたおれる動き）。塔の弓兵は `snipe`。6ターンめから助けの騎士。攻めると7ターン・評価A、何もしないと敗北。
+- **火の光（km さん 12/29）**：光は、火がいちばん強くもえる所（根もとの少し上）に置き、動かさない。ゆらぎは明るさの強弱だけ。`fire`・`fireK`（ゆらぎ）・`fireL`（近くの `glowL` を火の所へ移す。`KIT` の中で自動）。場面では、火のそばに `glowL` を1つ置けばよい。直す所は `chapters/base.html`。
+- 第3章の場面：`uma` `arq`(base/kou) `njin`(base/siru/ki/ou/fal) `sio`(mori 作業/sio/oka/ato) `can`、`hiro:yuru`（c02 の中）。部品：`ookiM` 大きな木、`numaT` 沼地。カメラの `cams` は [見る所 x,y,z, 左右の角度, 高さ, 距離]。
+- 第3章の戦い：潮。`SIOT(ターン)` が浅瀬の列を決め、`sioF` が `setTile` で変える（3ターンめに消え、9ターンめにもどる。水の中の敵は去り、味方は -6 で岸へ）。`siroK` ＝川のこちら側。勝ちは `kill:{every:()=>…}`（こちら側に敵がいない）。攻めると6ターン・評価B、何もしないと敗北。
 - 立ち絵の `mayu(t)`：t がプラスだと心配顔、マイナスだときびしい顔。
 
 ---
