@@ -7,7 +7,7 @@ function numaT(q,key,z0,z1,gap=()=>0,X=9){q.add(baked('numa'+key,()=>{const f=ne
 
 /* 足の悪い馬の、ランフランク。冬の道 */
 function scUma(){seed=4101;const g=new THREE.Group();g.add(sky('#7d92b2','#e2ded2','#8c8a78'));const sun=dayL(g);dayN(g,sun);const P=PH(g,['base']),q=P.base,k=KIT(g,P),G='#8f9068',C=['#9c9c70','#a8a47a','#868a62'];
- okaRow(q,6,-46,-34,-28,28,'#8a9078');jiG(q,G,{sd:4103,cs:C,gap:(x,z)=>Math.abs(x)<1.2});tutimiti(q,0,3.2,-15,2.0,'#a08e68',{gc:G,W1:1.3,sd:4105,owari:3,cs:C});hayasi(q,'uma',22,waki(3.2,10,-3,-16),['#7a7460','#6c6a58','#86806a'],1.3,1.0);
+ okaRow(q,6,-46,-34,-28,28,'#8a9078');jiG(q,G,{sd:4103,cs:C,gap:(x,z)=>Math.abs(x)<1.2});tutimiti(q,0,3.2,-15,2.0,'#a08e68',{gc:G,W1:1.3,sd:4105,owari:3,cs:C});hayasi(q,'uma',22,waki(3.2,10,-3,-16),['#6b7a44','#5f7040','#78854c'],1.3,1.0);
  q.add(place(romakyo(),-3.8,0,-16,.35,1.5));muraya(q,'uma',[[4.4,-14,-.5,1.5],[6.2,-12,-.8,1.5]]);
  k.rd('base','gr','dun',.75,.35,HR+.35,1.42);k.rd('base','wil0','black',-.75,.1,HL-.45,1.5,{deco:1});k.rd('base','fit','bay',-1.75,-1.5,HL-.5,1.42);k.rd('base','nk2','chest',-.6,-2.6,HL-.6,1.38);k.p('base','n1',1.75,-.7,HR+.4,1.4);q.add(komono('uma',[['fukuro',1.45,.35,.4,.9]]));
  return scRet({g,fog:['#d8d6ca',18,85],cams:{base:[0,1.15,-.9,.25,1.05,6.4]},on(){hikari(g,sun,'c',{i:.7});},update(t){k.tick(t,()=>[1.2,.06],1.4,.005);}});}
