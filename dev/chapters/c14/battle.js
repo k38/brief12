@@ -27,7 +27,7 @@ function decorGE(g){GE_G=g;g.userData.fires=[];const np=o=>o.traverse(q=>q.userD
  for(let i=0;i<8;i++)ad(kigi(rr(.9,1.4),['#6e6858','#7a725e'][i%2]),(i%2?1:-1)*rr(2.6,W/2+3),0,rr(H/2+.7,H/2+3));
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x],p=wp(x,y);if(c==='Q'&&x!==3&&x!==4)ad(jouBf(1,1.1),p.x,0,p.z);if(c==='X')ad(kisaku(1),p.x,0,p.z,0,.8);if(c==='P'&&rnd()<.35)for(let k=0;k<3;k++)ad(mesh(cone(.018,.13,4),M(k%2?'#948c62':'#7c7c58'),0,0,0,false),p.x+rr(-.45,.45),.065,p.z+rr(-.45,.45));}
  for(const s of [-1,1])for(let i=0;i<3;i++){ad(jouBf(2,1.1),s*(W/2+1+i*2),0,z0);ad(kisaku(1.9),s*(W/2+1+i*2),0,wp(0,6).z,0,.8);}
- for(const x of [-4.2,-1.3,1.3,4.2])ad(touBf(1.8,.75),x,0,z0);ad(baked('gemon',()=>{const f=new THREE.Group();bx(f,2.0,1.6,.4,'#b4a88c',0,.8,-.1);archK(f,['#c8bca0','#b4a88c','#d4c8ac','#a89c80'],0,0,.12,.95,.8,'#2a1e14',9,.12);return f;}),0,0,z0);
+ for(const x of [-4.2,-1.3,1.3,4.2])ad(touBf(1.8,.75),x,0,z0);ad(baked('gemon',()=>{const f=new THREE.Group();f.add(place(monBf(2.0,1.6,.4,.95,.8),0,0,-.1));archK(f,['#c8bca0','#b4a88c','#d4c8ac','#a89c80'],0,0,.12,.95,.8,'#2a1e14',9,.12);return f;}),0,0,z0);
  ad(touBf(3.2,2.0),1.6,0,z0-2.6);for(let i=0;i<7;i++)ad(kominka(i%3),-5+i*1.6,0,z0-1.6-(i%2)*.7,rr(-.2,.2),.85);
  for(const [x,y,c,r] of [[-1.5,7,'#3a5a9a',.5],[8.5,7,'#c8a040',-.5],[-1.6,8.6,'#a89a7a',.5],[8.7,8.6,'#7a3a5a',-.5]])ad(tento('#d8ccae',c),(x-3.5)*1,0,wp(0,Math.floor(y)).z+(y%1),r,1.0);
  {const m=mesh(new THREE.PlaneGeometry(3.8,4).rotateX(-Math.PI/2),M('#a08e6a'),0,0,0,false);ad(m,0,.006,H/2+2);}}

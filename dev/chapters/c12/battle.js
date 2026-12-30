@@ -27,3 +27,7 @@ function decorEL(g){EL_G=g;g.userData.fires=[];g.userData.kemu=null;const np=o=>
  /* 盤の外の沼とアシ、岸 */for(const s of [-1,1]){const m=mesh(new THREE.PlaneGeometry(18,4).rotateX(-Math.PI/2),M('#46554a'),0,0,0,false);ad(m,s*(W/2+9),.014,wp(0,3).z+.5);for(let i=0;i<16;i++)ad(asiM(i%3),s*rr(W/2+.6,W/2+6),0,wp(0,3).z+.5+rr(-1.8,1.8),0,rr(.8,1.1));}
  for(let i=0;i<9;i++)ad(kisaku(.98),wp(0,0).x+i-.5,0,wp(0,0).z-.55,0,1.05);ad(kyokaiEi(0),1.4,0,wp(0,0).z-3.4,-.2,.95);for(const [x,z] of [[-3.0,-2.2],[-1.2,-2.6],[3.8,-2.4]])ad(kominka(Math.abs(x|0)%3),x,0,wp(0,0).z+z+.4,rr(-.3,.3),.9);
  for(const [x,z,c] of [[-5.9,3.8,'#3a5a9a'],[5.9,3.2,'#c8a040']])ad(tento('#d8ccae',c),x,0,z,x<0?.5:-.5,1.2);ad(hata('wi'),1.4,0,H/2+.4,0,1.3);}
+
+/* もえているアシ：火が消えるまで（そのターンのあいだ）、敵も味方も入れない */
+const moeT=(x,y)=>!!(F&&F.hiF&&F.hiF.length)&&MAP[y][x]==='F';
+const asiTx=()=>F&&F.hiF?['もえるアシ','<b>いまは、入れない。</b>つぎのターンに消える。火がついた時、中にいた部隊は、敵も味方も体力−10']:F&&F.hi?['こげくさいアシ','<b>つぎのターンに火がつく！</b>　中にいる部隊は、敵も味方も体力−10。いまのうちに外へ']:['枯れたアシ','守+1、矢のきずが半分。ただし、3・6・9・12ターンめに「こげくさい」と出て、つぎのターンに火。中にいると体力−10'];

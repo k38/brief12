@@ -185,6 +185,18 @@ body.fb #gl,body.fb .dpor,body.fb #trio{filter:sepia(.9) saturate(.75) contrast(
 .evnav{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 8px}.evnav span{font-size:13px;opacity:.8}.evnav button{min-height:40px;width:52px;padding:0;font-size:24px;line-height:1;background:#2a231c}
 .evc.sll{animation:sll .28s ease}.evc.slr{animation:slr .28s ease}@keyframes sll{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes slr{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}.rsc .rt{display:block}
 </style>
+<style>
+.dtag.tp,.era.tp{cursor:pointer}.dtag.tp{border-color:var(--gold)}.dtag.tp b::after,.era.tp small::after{content:'';display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle,#1b1612 0 1.6px,#ff7a5a 2px);vertical-align:2px}
+.plm{position:absolute;inset:0;z-index:70;transform:translateZ(0);display:none;place-items:center;padding:14px;background:#000b}.plm.on{display:grid}
+.pmb{width:100%;max-width:440px;padding:12px;background:#1b1612;border:2px solid var(--gold);border-radius:14px}
+.pmb h3{margin:0 0 2px;font:800 24px/1.25 'Shippori Mincho B1',serif;color:#f2c25a}.pmb p{margin:0 0 10px;font-size:14px;line-height:1.6}
+.pmv{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:1/1;max-height:56vh;width:100%;background:#1f4c6e}.pmv canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.pmv span{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:700;white-space:nowrap;color:#fff;text-shadow:0 0 3px #000,0 1px 3px #000,0 0 6px #000}.pmv span.me{font:800 19px 'Shippori Mincho B1',serif;color:#ffe08a}.pmv span.kn2{font-size:12px;opacity:.8;letter-spacing:.12em}.pmv span.sea{color:#a8d8ff;font-size:12px}
+.pmv i{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0008}.pmv i.me{width:20px;height:20px;margin:-24px 0 0 -10px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle,#fff 0 3.5px,#e8452e 4px);box-shadow:0 0 0 2px #0008}
+.pmv i.ar{width:var(--w);height:calc(var(--w)*.72);margin:0;transform:translate(-50%,-50%);border-radius:50%;background:#ffd25a3a;border:3px dashed #ffd25a;box-shadow:none}
+.pmf{display:flex;gap:8px;margin-top:10px}.pmf button{flex:1}
+</style>
+<div id="pm" class="plm"><div class="pmb"><h3 id="pmh"></h3><p id="pmt"></p><div class="pmv" id="pmv"></div><div class="pmf"><button id="pmz" class="ghost">ひろく見る</button><button id="pmx">とじる</button></div></div></div>
 <div id="rec" class="rec"><div class="rh"><b>記録</b><div class="tabs"><button data-t="rel" class="on">人物の関係</button><button data-t="ev">出来事</button></div><button id="rx" class="ghost">とじる</button></div><div class="rbody" id="rbody"></div><div id="rsh" class="rsh"></div></div>
 <div id="card" class="card"></div>
 <div id="chap" class="chap"><div><small id="chs"></small><b id="chn"></b><i id="chy"></i></div></div>
@@ -581,6 +593,9 @@ function ishiM(g,r,x0,y0,l,h,R0,a=0,n=1){const S=Math.sin(a),K=Math.cos(a),pt=(o
 const jouBf=(l=2,h=1.5)=>baked(`jbf${l},${h}`,()=>{const g=new THREE.Group(),r=RN(Math.round(l*31+h*57)+7),c='#bfb398';bx(g,l,h,.36,c,0,h/2,0);bx(g,l,.14,.46,'#a0947b',0,.07,0);ishiM(g,r,0,0,l,h,.18);
  /* のこぎり壁と、その下のせり出し */bx(g,l,.05,.46,'#d4cab2',0,h-.02,.02);const nk=Math.round(l/.25);for(let i=0;i<nk;i++)bx(g,.09,.08,.09,'#a0947b',-l/2+l*(i+.5)/nk,h-.085,.2);const n=Math.max(2,Math.round(l/.36));for(let i=0;i<n;i++){const x=-l/2+l*(i+.5)/n,w=l/n*.58;bx(g,w,.2,.13,CB[i%3],x,h+.1,.15);bx(g,w*1.12,.035,.17,'#d4cab2',x,h+.215,.15);}
  for(const x of l>1.5?[-l/4,l/4]:[0]){bx(g,.12,.32,.02,'#d4cab2',x,h*.62,.19);bx(g,.032,.25,.02,'#241f1c',x,h*.62,.197);}return g;});
+/* 門の壁：城壁と同じ石積み・せり出し・のこぎり壁。w=はば h=高さ d=厚み a,b=門のはばと高さ（その中には石をはらない） */
+const monBf=(w,h,d,a,b)=>baked(`mbf${w},${h},${d},${a},${b}`,()=>{const g=new THREE.Group(),r=RN(Math.round(w*37+h*53)+11),t=b+a/2+.12,s=(w-a)/2-.1;bx(g,w,h,d,'#bfb398',0,h/2,0);bx(g,w,h-t+.1,.01,'#bfb398',0,(h+t-.1)/2,d/2);ishiM(g,r,0,t-.22,w,h-t+.22,d/2+.004);if(s>.1)for(const e of [-1,1])ishiM(g,r,e*(w/2-s/2),0,s,t+.1,d/2+.004);
+ bx(g,w,.05,d+.1,'#d4cab2',0,h-.02,.02);const nk=Math.round(w/.25);for(let i=0;i<nk;i++)bx(g,.09,.08,.09,'#a0947b',-w/2+w*(i+.5)/nk,h-.085,d/2+.03);const n=Math.max(2,Math.round(w/.36));for(let i=0;i<n;i++){const x=-w/2+w*(i+.5)/n,l=w/n*.58;bx(g,l,.2,.13,CB[i%3],x,h+.1,d/2-.03);bx(g,l*1.12,.035,.17,'#d4cab2',x,h+.215,d/2-.03);}return g;});
 const touBf=(h=2.2,w=.9)=>baked(`tbf${h},${w}`,()=>{const g=new THREE.Group(),r=RN(Math.round(h*43+w*91)+3),c='#bfb398';bx(g,w,h,w,c,0,h/2,0);bx(g,w+.12,.16,w+.12,'#a0947b',0,.08,0);for(const a of [0,Math.PI/2,-Math.PI/2])ishiM(g,r,0,0,w,h,w/2,a,.8);
  for(const s of [-1,1])for(let y=.24;y<h-.1;y+=.12)bx(g,(Math.round(y/.12)%2?.17:.11),.1,.05,'#d4cab2',s*(w/2-.05),y,w/2);
  bx(g,w+.2,.07,w+.2,'#d4cab2',0,h,0);const m=Math.round(w/.16);for(let i=0;i<m;i++)for(const a of [0,1.5708,-1.5708]){const o=-w/2+w*(i+.5)/m,R0=w/2+.05;bx(g,.07,.09,.09,'#a0947b',Math.sin(a)*R0+Math.cos(a)*o,h-.075,Math.cos(a)*R0-Math.sin(a)*o,0,a,0);}
@@ -1950,6 +1965,8 @@ $('#rbody').addEventListener('click',e=>{
 });
 document.querySelectorAll('#rec .tabs button').forEach(b=>b.onclick=()=>{recTab=b.dataset.t;renderRec();recTop();});
 $('#rx').onclick=()=>$('#rec').classList.remove('on');
+$('#pmx').onclick=()=>$('#pm').classList.remove('on');$('#pmz').onclick=()=>{pmW=!pmW;drawPlace();};$('#pm').onclick=e=>{if(e.target.id==='pm')$('#pm').classList.remove('on');};
+$('.top .era').classList.add('tp');$('.top .era').onclick=()=>{const r=placeOfBattle();if(r)openPlace(...r);};
 
 /* ================= 会話 ================= */
 const dlg=$('#dlg');let tl=null;
@@ -1960,6 +1977,57 @@ let WKN=0;function wkGauge(day,txt,speed,lbl,fx){return new Promise(res=>{WKN++;
  const f=()=>{if(!run)return;const t=(performance.now()-t0)/1000;p=(Math.sin(t*speed-Math.PI/2)+1)/2;u.style.left=(4+p*92)+'%';requestAnimationFrame(f);};f();
  $('#wk .wkgo').onclick=e=>{e.stopPropagation();if(!run)return;run=false;const ok=p>=.8;if(ok)sCam(.76,0,.02,0,.45);$('#wk .gauge').classList.add(ok?'ok':'ng');$('#wk .wkgo').disabled=true;wkFx(fx?fx[ok?0:1]:ok?(lbl==='引け！'?'そーれ！':lbl==='組め！'?'よし！':'ドン！'):(lbl==='引け！'?'そろわない…':lbl==='組め！'?'ずれた…':'弱い…'),ok);if(!ok){const w=$('#wk');w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');}res(ok);};});}
 function wkFx(t,ok){const f=$('#wkfx');f.className='wkfx';void f.offsetWidth;f.textContent=t;f.className='wkfx '+(ok?'ok':'ng');}
+/* ================= 左上の地名をタップ → その場所の地図（km さん 12/30） =================
+   PL['地名']=[経度,緯度,'説明',広がり（場所がはっきりしないとき。°の半径）,'地図に出す名前']。同じ地名で場所がちがうときは '場面:変化|地名' か '場面|地名'。
+   地図の場面（map:）では出さない。章をたしたら、ここにも地名をたす（tests/places.py が、ぬけを調べる） */
+let PLN=null;
+const PL=(()=>{const ru='公の国ノルマンディーの、中心の町。いまのフランスの北西部、セーヌ川のほとり。',fa='ウィリアムが生まれた城の町。いまのフランスの北西部。',no='ノルマンディーのどこか。くわしい場所は、わかっていない。',vv='海に近い、ディーヴ川の下流。海の水が、川をのぼってくる所。',df='ノルマンディーの南のはし。高い岩の上に城がある。',al='ノルマンディーの南のはし、サルト川の橋の町。',hs='イングランドの南の海べ。ペヴェンジーから、東へ20キロほど。',sn='ヘースティングズから、北へ11キロほど。いまは「バトル（戦い）」という名前の町。',ex='イングランドの南西、エクス川のほとり。ローマ人がきずいた城壁の町。',yo='イングランドの北の、いちばん大きな町。バイキングの国の都だったこともある。',ey='沼にかこまれた島。いまのイングランドの東、ケンブリッジの北にある。',wm='ロンドンの西がわ、テムズ川のほとりの大きな教会。',dl='ブルターニュの北のはし。ノルマンディーとの国ざかいに近い町。',gb='フランスとの国ざかいの城。ルーアンから、東へ55キロほど。',ka='ウィリアムとマティルダが、修道院をたてた町。',wi='イングランドの古い都。王の宝を、しまっておく町。',en='イングランドのどこか。',di='海に出る、ディーヴ川の河口。船は、ここに集められた。';
+const yk=[1.1,49.44,'どこのやかたかは、書かれていない。地図は、公の国の中心の町ルーアン。',0,'ルーアン'];
+return{'公のやかた':yk,'王妃の部屋':yk,'王の部屋':[-1.31,51.06,'どこの部屋かは、書かれていない。地図は、王の都のひとつウィンチェスター。',0,'ウィンチェスター'],'utg|王の部屋':[.3,49.15,'王は、このとき、海のむこうのノルマンディーにいた。',1],
+'セーヌ川':[.9,49.4,'パリから、ルーアンを通って、海へ流れる川。'],'フランスの王の陣':[1.68,49.21,'約束をした場所は、エプト川のほとりのサン・クレールといわれる。',0,'サン・クレール'],
+'ファレーズ':[-.2,48.89,fa],'ファレーズの朝':[-.2,48.89,fa,0,'ファレーズ'],'公のやかたの庭':[-.2,48.89,'場所は、書かれていない。地図は、ウィリアムが生まれたファレーズの城。',0,'ファレーズ'],'ウィリアムの寝室':[1.21,49.26,'ル・ヴォードルイユの城だったと、伝えられている。',0,'ル・ヴォードルイユ'],'村の農家':[.1,49.1,no,1],'ノルマンディーの丘':[.1,49.1,no,1],'ノルマンディー':[.1,49.1,'いまのフランスの北西部。ウィリアムが、公としておさめる国。',1.2],
+'ヴァローニュの館':[-1.47,49.51,'コタンタン半島のまん中。この夜、ウィリアムは、ここからにげた。',0,'ヴァローニュ'],'バイユー':[-.7,49.28,'ノルマンディーの西の町。刺しゅうの長い布は、この町に伝わった。'],'海べへの森':[-1.25,49.42,'ヴァローニュから、南の河口へ向かう道のとちゅう。',.18],'ヴィール川の河口':[-1.1,49.35,'潮が引いたときだけ、歩いてわたれた河口。'],'リの村':[-.62,49.32,'バイユーの北東、海に近い村。'],'ポワシー、王の広間':[2.04,48.93,'パリの西、セーヌ川のほとり。王の館があった町。',0,'ポワシー'],
+'カンの南東の野':[-.2,49.12,'ヴァル・エス・デューヌ。カンから、南東へ15キロほどの、ひらけた野原。',0,'ヴァル・エス・デューヌ'],'オルヌ川':[-.36,49.11,'カンの町を通って、海へ流れる川。'],'カンの近く':[-.36,49.18,'ノルマンディーのまん中の町カンの、すぐそば。',0,'カン'],'カンの町':[-.36,49.18,ka,0,'カン'],'カン':[-.36,49.18,ka],'カンの修道院':[-.36,49.18,ka,0,'カン'],
+'ブリオンヌの城':[.72,49.2,'リール川の中の島にあった城。ルーアンの南西。',0,'ブリオンヌ'],'フランドル伯の館':[3.22,51.21,'いまのベルギーの町ブルッヘ。フランドル伯の中心の町。',0,'ブルッヘ'],'ランスの教会':[4.03,49.25,'フランスの王が、かんむりを受ける町。パリの東。',0,'ランス'],
+'ドンフロンの城の下':[-.65,48.59,df,0,'ドンフロン'],'両軍のあいだ':[-.65,48.59,df,0,'ドンフロン'],'敵の陣のあと':[-.65,48.59,df,0,'ドンフロン'],'ドンフロン':[-.65,48.59,df],'雪の道':[-.28,48.52,'ドンフロンから、東のアランソンへ向かう、夜の道。',.2],'アランソンのとりで':[.09,48.43,al,0,'アランソン'],
+'ウーの教会':[1.42,50.05,'ノルマンディーの、いちばん北東の町。',0,'ウー'],'オルレアン':[1.9,47.9,'パリの南、ロワール川のほとりの町。'],'ノルマンディーの道':[.72,49.23,'ランフランクのいた、ベックの修道院の近く。',.3],'アルクの城の下':[1.13,49.88,'海に近い、川のほとりの城。',0,'アルク'],
+'ウィリアムの陣':[1.15,49.02,'セーヌ川の西がわ、エヴルーのあたり。',.25],'din|ウィリアムの陣':[-2.05,48.45,'ブルターニュの町ディナンの近く。',.2],'王アンリの陣のそば':[1.15,49.02,'セーヌ川の西がわ、エヴルーのあたり。',.25],'王アンリの陣':[1.15,49.02,'セーヌ川の西がわ、エヴルーのあたり。',.25],
+'ヴァラヴィルの林':[-.16,49.25,vv,0,'ヴァラヴィル'],'ヴァラヴィルの浅瀬':[-.16,49.25,vv,0,'ヴァラヴィル'],'川の向こうの丘':[-.05,49.24,vv,0,'ディーヴ川の東の丘'],'ディーヴ川の岸':[-.16,49.25,vv,0,'ヴァラヴィル'],
+'海の上':[.6,50.35,'イングランドと、フランスのあいだの、せまい海。',.55],'ポンティユの浜':[1.58,50.25,'ノルマンディーの北どなり、ポンティユ伯の国の海べ。',.15],'ノルマンディーの境':[1.42,50.05,'ウーの町。ポンティユ伯の国との、さかい目。',0,'ウー'],'ルーアンの館':[1.1,49.44,ru,0,'ルーアン'],'ルーアン':[1.1,49.44,ru],
+'修道院の海辺':[-1.51,48.63,'モン・サン・ミシェル。ノルマンディーと、ブルターニュのさかいの海。',0,'モン・サン・ミシェル'],'ディナンの城の前':[-2.05,48.45,'ブルターニュの、ランス川のほとりの町。',0,'ディナン'],'ノルマンディーの浜':[.0,49.36,'ノルマンディーの海べ。どこの港かは、わかっていない。',.5],
+'ルーアンの近くの森':[1.05,49.4,'ルーアンの、セーヌ川をはさんだ南がわ。',.12],'リルボンヌの館':[.54,49.52,'セーヌ川の河口に近い町。ローマ人の劇場のあとがある。',0,'リルボンヌ'],'海の近くの森':[-.05,49.25,di,.25],'船つくりの浜':[-.1,49.29,di,0,'ディーヴ川の河口'],'ディーヴ川の河口':[-.1,49.29,di],'サン・ヴァレリー':[1.63,50.19,'ソンム川の河口の港。ここからなら、イングランドが近い。'],
+'ペヴェンジーの浜':[.34,50.8,'イングランドの南の海べ。いまは、海がもっと遠くなっている。',0,'ペヴェンジー'],'古い石の砦':[.34,50.82,'ローマ人がペヴェンジーにきずいた砦。壁は、いまものこっている。',0,'ペヴェンジー'],'ヘースティングズ':[.58,50.86,hs],'近くの村':[.55,50.93,'ヘースティングズの、まわりの村。',.15],'つくりかけの城':[.58,50.86,hs,0,'ヘースティングズ'],'夜明けの陣':[.58,50.86,hs,0,'ヘースティングズ'],
+'丘のふもと':[.487,50.905,sn,0,'戦いの丘'],'丘の上':[.487,50.913,sn,0,'戦いの丘'],'二つの軍のあいだ':[.487,50.909,sn,0,'戦いの丘'],'戦いの丘':[.487,50.913,sn],
+'ドーバーの陣':[1.31,51.13,'イングランドで、フランスにいちばん近い港。',0,'ドーバー'],'テムズ川の南':[-.09,51.48,'川をはさんで、ロンドンのむかいがわ。いまのサザーク。',0,'サザーク'],'天幕の中':[-.3,51.4,'ロンドンの、南のあたり。',.2],'バーカムステッド':[-.56,51.76,'ロンドンから、北西へ40キロほど。'],'ウェストミンスター':[-.13,51.5,wm],'教会の外':[-.13,51.5,wm,0,'ウェストミンスター'],'教会の中':[-.13,51.5,wm,0,'ウェストミンスター'],'ロンドン':[-.1,51.51,'テムズ川のほとり。イングランドで、いちばん大きな町。'],
+'フェカン':[.37,49.76,'ノルマンディーの海べの町。大きな修道院がある。'],'エクセター':[-3.53,50.72,ex],'町からの返事':[-3.53,50.72,ex,0,'エクセター'],'東の門の前':[-3.53,50.72,ex,0,'エクセター'],'囲む軍の陣':[-3.53,50.72,ex,0,'エクセター'],'18日め':[-3.53,50.72,ex,0,'エクセター'],'エクス川':[-3.45,50.66,'エクセターの町から、南の海へ流れる川。'],
+'北の町ダラム':[-1.57,54.78,'イングランドの北のはしに近い、司教の町。',0,'ダラム'],'ハンバー川':[-.2,53.65,'イングランドの東の、大きな河口。ここから、船でヨークの近くまで行ける。'],'ヨーク':[-1.08,53.96,yo],'ディーンの森':[-2.55,51.8,'ウェールズとのさかいの、大きな森。王の狩り場だった。'],'エア川':[-1.3,53.7,'ヨークの南。いまのポンテフラクトのあたり。'],'ヨークの北':[-1.4,54.35,'ヨークから北の、広い土地。',.5],'南への道':[-1.5,53.2,'ヨークのあたりから、南へ向かう道。',.6],'ある修道院':[.46,48.79,'ノルマンディーのサン・テヴルー修道院。オルデリクが、本を書いた所。',0,'サン・テヴルー'],'ティーズ川':[-1.2,54.54,'ヨークの、ずっと北を流れる川。'],'西への山道':[-2.1,53.8,'イングランドのまん中をたてに走る、ペナイン山脈。',.4],
+'とどいた知らせ':[2.49,50.8,'ギヨームがなくなった、カッセルの戦いの場所。フランドルの丘。',0,'カッセル'],'ピーターバラ':[-.24,52.57,'大きな修道院の町。沼の国の、西のはし。'],'イーリーの島':[.26,52.4,ey],'沼のほとり':[.22,52.33,ey,0,'イーリーの南の岸'],'土手道':[.22,52.35,ey,0,'イーリーの南'],'沼':[.3,52.45,ey,.2],'アバネシー':[-3.31,56.33,'スコットランドの、テイ川の近くの村。'],
+'結婚の宴':[.37,52.27,'エクスニング。ケンブリッジの東の村。',0,'エクスニング'],'ノリッチ':[1.29,52.63,'東の国の伯、ラルフの城の町。'],'ウィンチェスター':[-1.31,51.06,wi],'ドル':[-1.75,48.55,dl],'ノルマンディーへ':[-1.2,48.75,'ドルから、東のノルマンディーへもどる道。',.35],
+'レーグルの町':[.63,48.76,'ノルマンディーの南の町。',0,'レーグル'],'ジェルブロワ':[1.85,49.53,gb],'本に書かれた話':[1.85,49.53,gb,0,'ジェルブロワ'],'ワイト島':[-1.3,50.68,'イングランドの南の海にうかぶ島。'],'グロスター':[-2.24,51.86,'イングランドの西、セヴァーン川のほとりの町。王は、よくここでクリスマスをすごした。'],'ある村':[-1.2,52.3,en,1.6],'王のもとへ':[-1.31,51.06,'集めた記録は、ウィンチェスターで、本にまとめられたといわれる。',0,'ウィンチェスター'],'ソールズベリー':[-1.8,51.09,'土の城の町。いまは「オールド・セーラム」とよばれる丘。'],
+'国ざかいの町マント':[1.72,48.99,'セーヌ川のほとり。パリと、ルーアンのあいだの町。',0,'マント'],'ルーアンの修道院':[1.07,49.45,'ルーアンの町のすぐ外、サン・ジェルヴェの丘。',0,'サン・ジェルヴェ'],'夜明け':[1.07,49.45,'ルーアンの町のすぐ外、サン・ジェルヴェの丘。',0,'サン・ジェルヴェ'],'海べの道':[.1,49.1,'ノルマンディーから、遠いエルサレムへの旅が始まる。',1],'イングランドの館':[-1.2,52.3,en,1.6],'長い布の前で':[-.7,49.28,'いまも、この町の博物館が、長い布を受けついでいる。',0,'バイユー']};})();
+const placeOf=(n,bg)=>{if(!bg||bg.startsWith('map'))return null;return PL[bg+'|'+n]||PL[bg.split(':')[0]+'|'+n]||PL[n]||null;};
+const lastBgOf=t=>{if(t)for(let i=t.i;i>=0;i--)if(t.lines[i].bg)return t.lines[i].bg;return curName;};
+/* 目じるしの町（近くにあるものだけ出す）と、国・海の名前 */
+const PREF=[['ロンドン',-.1,51.51],['ルーアン',1.1,49.44],['パリ',2.35,48.86],['ヨーク',-1.08,53.96],['カン',-.36,49.18],['ウィンチェスター',-1.31,51.06],['ヘースティングズ',.58,50.86],['エクセター',-3.53,50.72],['ドル',-1.75,48.55],['ファレーズ',-.2,48.89]],
+ PREG=[['ノルマンディー',.15,48.95],['ブルターニュ',-3.0,48.15],['フランス',2.6,48.1],['イングランド',-1.4,52.5],['スコットランド',-4.0,56.8],['ウェールズ',-3.6,52.4],['フランドル',3.4,50.9],['イギリス海峡',-1.0,50.15,'sea'],['北の海',2.6,53.6,'sea']];
+let pmN='',pmP=null,pmW=false;
+function openPlace(n,p){pmN=n;pmP=p;pmW=false;$('#pm').classList.add('on');drawPlace();}
+function drawPlace(){const [lon,lat,t,ar,nm]=pmP,v=$('#pmv');$('#pmh').textContent=pmN;$('#pmt').textContent=t;$('#pmz').textContent=pmW?'近くで見る':'ひろく見る';v.innerHTML='';
+ const N=640,sc=getScene('map'),was=sc===cur,h=Math.max(pmW?46:19,ar?ar*15+13:0),X=mx(pmW?(lon-.4)/2:lon),Z=mz(pmW?(lat+51)/2:lat);
+ const c3=new THREE.PerspectiveCamera(42,1,h*.3,h*4);c3.position.set(X,h,Z+h*.34);c3.lookAt(X,0,Z);c3.updateMatrixWorld();
+ const rt=new THREE.WebGLRenderTarget(N,N),bf=new Uint8Array(N*N*4);sc.pose('-');
+ if(!was){snapScene.add(sc.g);snapScene.fog=null;}const tg=was?scene:snapScene,fg=tg.fog;tg.fog=null;ren.setRenderTarget(rt);ren.clear();ren.render(tg,c3);ren.readRenderTargetPixels(rt,0,0,N,N,bf);ren.setRenderTarget(null);rt.dispose();tg.fog=fg;if(!was)snapScene.remove(sc.g);sc.unpose();
+ const cv=document.createElement('canvas');cv.width=cv.height=N;const x=cv.getContext('2d'),id=x.createImageData(N,N);for(let y=0;y<N;y++)id.data.set(bf.subarray((N-1-y)*N*4,(N-y)*N*4),y*N*4);for(let i=3;i<id.data.length;i+=4)id.data[i]=255;x.putImageData(id,0,0);v.appendChild(cv);
+ const W=v.clientWidth,H=v.clientHeight,at=(lo,la)=>{const q=new THREE.Vector3(mx(lo),Math.max(0,HT(lo,la)),mz(la)).project(c3);return [(q.x+1)/2*W,(1-q.y)/2*H];},box=[];
+ const put=(txt,px,py,cls,sz)=>{const w=txt.length*sz*(cls==='kn2'?.58:.52)+4,b=[px-w,py-sz*.75,px+w,py+sz*.75];if(b[0]<2||b[2]>W-2||b[1]<2||b[3]>H-2)return cls==='me'?0:false;if(cls!=='me'&&box.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]))return false;box.push(b);const e=document.createElement('span');e.className=cls;e.textContent=txt;e.style.left=px+'px';e.style.top=py+'px';v.appendChild(e);return true;};
+ const dot=(px,py,cls,w)=>{const e=document.createElement('i');e.className=cls;e.style.left=px+'px';e.style.top=py+'px';if(w)e.style.setProperty('--w',w+'px');v.appendChild(e);};
+ const [px,py]=at(lon,lat),me=nm||pmN;if(ar){const w=Math.abs(at(lon+ar,lat)[0]-px)*2;dot(px,py,'ar',w);const hh=w*.36;if(me!=='')put('このあたり',px,py,'me',19);box.push([px-w/2,py-hh,px+w/2,py+hh]);}
+ else{dot(px,py,'me');box.push([px-14,py-28,px+14,py+4]);const half=me.length*9.5+5;put(me,Math.min(W-half,Math.max(half,px)),py+18,'me',19);}
+ for(const [n,lo,la] of PREF){if(n===me||Math.hypot(lo-lon,la-lat)<.08)continue;const [a,b]=at(lo,la);if(a<4||b<4||a>W-4||b>H-4||(ar&&Math.hypot(a-px,b-py)<20))continue;if(put(n,a,b-13,'',13)||put(n,a,b+13,'',13))dot(a,b,'');}
+ for(const [n,lo,la,c] of PREG){if(n===me)continue;const [a,b]=at(lo,la);put(n,a,b,c||'kn2',13);}}
+/* 戦いの左上の名前からも、その章の、さいごの場所を開ける */
+function placeOfBattle(){const L=((CH[CURCH]||{}).pre||[]);let r=null,bg='';for(const l of L){if(l.bg)bg=l.bg;if(l.tag){const p=placeOf(l.tag[1],bg);if(p)r=[p[4]||l.tag[1],p];}}return r;}
+
 function talk(lines){return new Promise(res=>{tl={lines,i:-1,res,typing:null,full:'',bg:false};$('#dtag').hidden=true;$('#dtx').textContent='';$('#dpor').innerHTML='';$('#dpor').style.display='none';$('#dnm').hidden=true;$('#dnote').hidden=true;$('#hero').className='hero';$('#hero').innerHTML='';dlg.classList.add('on');nextLine();});}
 let FB=false;function setFB(v){FB=v;document.body.classList.toggle('fb',v);}
 /* 物語のカメラ（km さん 12/29）：場面のはじめは引いた画角で、ゆっくり近づく。話す人が変わると、少し寄って、その人の側へ向く。作業の選択では寄り、力を合わせる所では、もっと寄る。
@@ -1978,7 +2046,7 @@ function nextLine(){
  if(l.work){dlg.classList.remove('on');const T=tl;T.fading=true;WORKS[l.work]().then(()=>{T.fading=false;T.hid=true;nextLine();});return;}
  if(tl.hid){tl.hid=false;dlg.classList.add('on');}
  dlg.classList.toggle('nobg',!tl.bg);if(tl.bg)sLine(l);
- if(l.tag){$('#dtag').innerHTML=`<small>${l.tag[0]}</small><b>${l.tag[1]}</b>`;$('#dtag').hidden=false;}
+ if(l.tag){$('#dtag').innerHTML=`<small>${l.tag[0]}</small><b>${l.tag[1]}</b>`;$('#dtag').hidden=false;PLN=placeOf(l.tag[1],l.bg||lastBgOf(tl));$('#dtag').classList.toggle('tp',!!PLN);}
  const p=$('#dpor'),ph=(l.sp||l.por)?POR[l.sp||l.por]:'';p.innerHTML=ph;p.className='dpor'+(l.right?' r':'');p.style.display=ph?'':'none';
  $('#dnm').textContent=l.sp?(l.nm||NAMES[l.sp]):(l.nm||'');$('#dnm').hidden=!(l.sp||l.nm);
  {const tr=$('#trio'),key=(l.trio||[]).join(',');if(key!==tr.dataset.k){tr.dataset.k=key;tr.innerHTML=(l.trio||[]).map((k,i)=>`<div class="tf${(PEOPLE[k]||{}).col===BL?'':' c'}" style="animation-delay:${l.trio.length>1?.3+i*.7:.2}s">${POR[k].replace(/viewBox="[^"]*"/,'viewBox="24 26 92 92" preserveAspectRatio="xMidYMid slice"')}<span>${(PEOPLE[k]||{}).n||NAMES[k]||''}</span></div>`).join('');}}
@@ -1992,6 +2060,7 @@ function nextLine(){
 dlg.addEventListener('click',e=>{
  if(!tl||tl.fading)return;
  if(e.target.id==='drec'){openRec();return;}
+ if(PLN&&e.target.closest('#dtag')){openPlace($('#dtag b').textContent,PLN);return;}
  if(e.target.id==='dskip'){clearInterval(tl.typing);tl.typing=null;const L=tl.lines;let j=L.length-1;tl.i=j-1;const lastBg=[...L].reverse().find(l=>l.bg);if(lastBg&&!L[j].bg)L[j]=Object.assign({},L[j],{bg:lastBg.bg});nextLine();return;}
  if(tl.typing){clearInterval(tl.typing);clearTimeout(tl.typing);tl.typing=null;$('#dtx').textContent=tl.full;$('#hero').classList.add('now');return;}
  nextLine();
