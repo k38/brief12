@@ -1348,18 +1348,28 @@ const SCN={map:buildMap,hill:scTitle,cp:scCp,kyuden:scKyuden,toride:scToride,tuk
 const SC={};let cur=null,curName='',curVar='';
 const lbl=$('#lbl');let labelEls=[];
 function getScene(key){if(!SC[key])SC[key]=key.startsWith('battle_')?buildBattle(BATTLES[key.slice(7)]):(SCN[key]||scVoid)();return SC[key];}
+/* 使い終わった場面を片づける（光と影の絵・形・色のデータ）。持ち続けると iPhone でメモリが足りなくなり、ページが読みこみ直される（km さん 12/30）。
+   いまの場面・地図・戦っている盤と、さいごに見た3つは残す。もう一度使う時は、組み立て直す */
+let RECENT=[];
+function freeScene(k){const s=SC[k];if(!s||s===cur||s===BT||k==='map')return;delete SC[k];if(!s.g)return;const keep=new Set();for(const q in SC)if(SC[q]&&SC[q].g)SC[q].g.traverse(o=>{if(o.geometry)keep.add(o.geometry);});
+ const gone=new Set();s.g.traverse(o=>{if(o.shadow&&o.shadow.map){o.shadow.dispose();o.shadow.map=null;o.shadow.mapPass=null;}if(o.geometry&&!keep.has(o.geometry)){o.geometry.dispose();gone.add(o.geometry);}for(const m of [].concat(o.material||[])){if(m.map)m.map.dispose();}});
+ for(const b in BK)if(gone.has(BK[b]))delete BK[b];}
+function useScene(k){RECENT=[k,...RECENT.filter(x=>x!==k&&SC[x])];for(const x of Object.keys(SC))if(x!=='map'&&RECENT.indexOf(x)<0)RECENT.push(x);for(const x of RECENT.filter(x=>x!=='map').slice(4))freeScene(x);RECENT=RECENT.filter(x=>SC[x]);}
+/* 記録の写真は、先に作った kiroku/*.jpg（tools/kiroku.py）を使う。ない時だけ、その場でとって、すぐ片づける */
+const picOf=img=>SNAP[img]||'kiroku/'+img.replace(':','_')+'.jpg';
 const SW=320,SH=200,snapRT=new THREE.WebGLRenderTarget(SW,SH),snapCam=new THREE.PerspectiveCamera(42,SW/SH,.1,300),snapScene=new THREE.Scene(),SNAP={},snapBuf=new Uint8Array(SW*SH*4);
 function snap(img){
  if(SNAP[img])return SNAP[img];
- const [n,v]=img.split(':'),sc=getScene(n),c=sc.pose&&(v||n!=='map')?sc.pose(v):sc.cam,isCur=sc===cur;let tgt=scene;
+ const [n,v]=img.split(':'),had=!!SC[n],sc=getScene(n),c=sc.pose&&(v||n!=='map')?sc.pose(v):sc.cam,isCur=sc===cur;let tgt=scene;
  if(!isCur){snapScene.add(sc.g);{const dd=Math.hypot(c[3],c[4],c[5]),k=sc.fog?Math.max(1,dd*1.6/sc.fog[2]):1;snapScene.fog=sc.fog?new THREE.Fog(sc.fog[0],sc.fog[1]*k,sc.fog[2]*k):null;}tgt=snapScene;}
  snapCam.position.set(c[0]+c[3]*.95,c[1]+c[4]*.9,c[2]+c[5]*.95);snapCam.lookAt(c[0],c[1]+.2,c[2]);{const dd=Math.hypot(c[3],c[4],c[5]);snapCam.near=dd>30?dd*.3:.1;snapCam.updateProjectionMatrix();}snapCam.updateMatrixWorld();
  ren.setRenderTarget(snapRT);ren.clear();ren.render(tgt,snapCam);ren.readRenderTargetPixels(snapRT,0,0,SW,SH,snapBuf);ren.setRenderTarget(null);
  if(!isCur)snapScene.remove(sc.g);if(v&&sc.unpose)sc.unpose();if(isCur&&sc.pose&&n!=='map')sc.pose(curVar||undefined);
  const cv2=document.createElement('canvas');cv2.width=SW;cv2.height=SH;const x=cv2.getContext('2d'),id=x.createImageData(SW,SH);
  for(let y=0;y<SH;y++)id.data.set(snapBuf.subarray((SH-1-y)*SW*4,(SH-y)*SW*4),y*SW*4);
- x.putImageData(id,0,0);return SNAP[img]=cv2.toDataURL('image/jpeg',.82);
+ x.putImageData(id,0,0);if(!had)freeScene(n);return SNAP[img]=cv2.toDataURL('image/jpeg',.82);
 }
+window.__pic=snap;
 let LASTMAP=null;
 function prevChapMap(){if(CURCH===null)return null;if(CH[CURCH].from)return CH[CURCH].from;for(let ci=CURCH;ci>=0;ci--){const c=CH[ci];const ls=ci===CURCH?[]:[...(c.pre||[]),...(c.post||[])];for(let i=ls.length-1;i>=0;i--){const b=ls[i].bg;if(b&&b.startsWith('map:')&&b!=='map:'+(SC.map?SC.map.openV:''))return b.split(':')[1];}}return null;}
 function show(name,variant){
@@ -1367,7 +1377,7 @@ function show(name,variant){
  if(curName!==key){fresh=true;DAY0=clock;
   if(cur)scene.remove(cur.g);camGen++;
   getScene(key);
-  cur=SC[key];curName=key;scene.add(cur.g);if(key==='map')cur.fresh=true;
+  cur=SC[key];curName=key;scene.add(cur.g);useScene(key);if(key==='map')cur.fresh=true;
   if(cur.cams&&cur.on)cur.on(variant||'base');scene.fog=cur.fog?new THREE.Fog(cur.fog[0],cur.fog[1],cur.fog[2]):null;
   labelEls.forEach(e=>e.el.remove());labelEls=(cur.labels||[]).map(l=>{const e=document.createElement('div');e.className='ml '+l.cl;e.textContent=l.t;lbl.appendChild(e);return {el:e,p:l.p,v:l.v};});
   $('#vig').classList.toggle('on',!!cur.vig);
@@ -1941,15 +1951,15 @@ function renderRec(){
  }else{
   let h='',any=false;
   CH.forEach((c,ci)=>{const es=EVENTS.map((e,i)=>[e,i]).filter(([e])=>e.ch===ci&&evOk(e.id));if(!es.length)return;any=true;
-   h+=`<h3 data-ch="${ci}">${c.short}　${c.name}</h3>`+es.map(([e,i])=>`<button class="evr" data-e="${i}"><img alt="" data-snap="${e.img}"${SNAP[e.img]?` src="${SNAP[e.img]}"`:''}><span><small>${e.y}</small><b>${e.n}</b></span>${e.b?'<i>戦い</i>':''}</button>`).join('');});
+   h+=`<h3 data-ch="${ci}">${c.short}　${c.name}</h3>`+es.map(([e,i])=>`<button class="evr" data-e="${i}"><img alt="" loading="lazy" decoding="async" data-snap="${e.img}" src="${picOf(e.img)}"><span><small>${e.y}</small><b>${e.n}</b></span>${e.b?'<i>戦い</i>':''}</button>`).join('');});
   body.innerHTML=any?h+'<p class="rempty">物語を進めると、出来事がふえていきます。</p>':'<p class="rempty">物語を進めると、出来事があらわれます。</p>';
-  const imgs=[...body.querySelectorAll('img[data-snap]:not([src])')];
-  const next=()=>{const im=imgs.shift();if(!im||!$('#rec').classList.contains('on'))return;im.src=snap(im.dataset.snap);setTimeout(next,40);};setTimeout(next,60);
+  /* 写真のファイルがない時だけ、1まいずつとる */const lack=[];let run=false;const next=()=>{const im=lack.shift();if(!im||!$('#rec').classList.contains('on')||!im.isConnected){run=false;return;}im.src=snap(im.dataset.snap);setTimeout(next,40);};
+  body.querySelectorAll('img[data-snap]').forEach(im=>{im.onerror=()=>{im.onerror=null;lack.push(im);if(!run){run=true;setTimeout(next,60);}};});
  }
 }
 let FS={};
 function recSheet(h,kind){const sh=$('#rsh');sh.dataset.kind=kind||'';sh.innerHTML=`<div class="rsc">${h}<button class="rsx">とじる</button></div>`;sh.classList.add('on');}
-function evHTML(pos,dir){const E=EVENTS[evList[pos]];return `<div class="evc${dir?' sl'+dir:''}"><img class="rimg" alt="" src="${snap(E.img)}"><small>${E.y}　${CH[E.ch].short}${E.b?'・戦い':''}</small><b class="rt">${furi(E.n,FS={})}</b><p>${furi(E.t,FS)}</p></div>`;}
+function evHTML(pos,dir){const E=EVENTS[evList[pos]];return `<div class="evc${dir?' sl'+dir:''}"><img class="rimg" alt="" src="${picOf(E.img)}" onerror="this.onerror=null;this.src=window.__pic('${E.img}')"><small>${E.y}　${CH[E.ch].short}${E.b?'・戦い':''}</small><b class="rt">${furi(E.n,FS={})}</b><p>${furi(E.t,FS)}</p></div>`;}
 function evNav(pos){return `<button class="evp" aria-label="前の出来事"${pos?'':' disabled'}>‹</button><span>${pos+1} / ${evList.length}</span><button class="evn" aria-label="つぎの出来事"${pos<evList.length-1?'':' disabled'}>›</button>`;}
 function showEv(pos,dir){
  if(pos<0||pos>=evList.length)return;evPos=pos;const sh=$('#rsh');
