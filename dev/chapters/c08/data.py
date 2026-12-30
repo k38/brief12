@@ -21,7 +21,7 @@ CH=''' {short:'第8章',sub:'第8章',name:'ヘースティングズ（下）',y
   did:'にげるふりで、盾の壁の兵を少しずつさそい出した。日ぐれ、王ハロルドがたおれ、長い一日が終わった。勝ったウィリアムのもとに、だれも冠を持ってはこなかった。',
   learn:'ひとつの戦いで、国の形が大きく変わることがある。このあと、イングランドの王と貴族は、フランス語を話す人びとになった。英語にフランス語から来た言葉がたくさんあるのは、この日があったからである。',
   next:'つぎの章：クリスマスの王（準備中）'}'''
-BATTLE=''' hast:{id:'hast',pside:'ウィリアムの軍',name:'ヘースティングズの戦い',era:'1066年10月14日',par:9,map:MAPH8,pre:B8,units:mkUnitsH8,decor:decorH8,onTurn:turnH8,strip:true,gcol:'#8b8f58',nige:2,kill:['ha'],killT:KILL8,quiet:true,minR:.2,winH:'日ぐれの丘',eauraT:'王のはげまし',breachT:'日がくれて、丘を取れなかった',
+BATTLE=''' hast:{id:'hast',pside:'ウィリアムの軍',name:'ヘースティングズの戦い',era:'1066年10月14日',par:9,map:MAPH8,pre:B8,units:mkUnitsH8,decor:decorH8,onTurn:turnH8,strip:true,gcol:'#8b8f58',nige:2,kill:['ha'],killT:KILL8,quiet:true,minR:.2,winH:'丘を取った',eauraT:'王のはげまし',breachT:'日がくれて、丘を取れなかった',
   duel:[['hero','ha',DU81],['hero','gy',DU82]],
   tn:{P:'草地',H:'坂',S:'丘の上',M:'沼地'},tx:{H:'高い所から攻めると 攻+2',S:'丘の上。低い所にいる相手には 攻+2',M:'深い沼。通れない'},top:{P:['#93965c','#8f9258'],H:['#a09c62','#9c985e'],S:['#aea66c','#aaa268'],M:['#5c6848','#586444']},
   note:'盾の壁の<b>2マス以内</b>に味方を近づけ、ウィリアムで<b>「にげるふりをする」</b>（2回まで）。近くにいた敵だけが、丘をかけおりて追ってくる。<b>つぎのターン、味方は全員 攻+3</b>。さそい出す数は、2〜3部隊がちょうどよい。夕方になると、壁の盾が上を向き、丘の上へ攻めこめるようになる。',
